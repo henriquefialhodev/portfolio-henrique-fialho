@@ -108,10 +108,16 @@
       animation-name: side-clears;
     }
 
+    /* The photo waits until the portrait in 3D is complete behind it, so the profile never goes dark. */
     @variant desktop {
       .passage[data-portrait="ready"] .passage-side {
-        animation: none;
-        opacity: 0;
+        animation-name: side-enters, side-gives-way;
+        animation-duration: auto, 0.3s;
+        animation-delay: 0s, 0.6s;
+        animation-timeline: scroll(root), auto;
+        animation-range:
+          0px var(--passage),
+          normal;
       }
     }
 
@@ -228,6 +234,12 @@
   58%,
   100% {
     opacity: 1;
+  }
+}
+
+@keyframes side-gives-way {
+  to {
+    opacity: 0;
   }
 }
 
