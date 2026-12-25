@@ -9,7 +9,9 @@
     ],
     "menu": "Menu",
     "close": "Fechar",
-    "openMenu": "Abrir menu"
+    "openMenu": "Abrir menu",
+    "language": "Língua",
+    "skip": "Saltar para o conteúdo"
   },
   "menu": {
     "discover": "Descobrir",
@@ -22,7 +24,8 @@
     },
     "contact": "Contacto",
     "social": "Redes",
-    "cta": "Iniciar um projeto"
+    "cta": "Iniciar um projeto",
+    "label": "Menu principal"
   },
   "hero": {
     "title": "Transformo ideias / em *experiências* / digitais.",

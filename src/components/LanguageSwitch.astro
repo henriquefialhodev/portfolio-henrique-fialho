@@ -1,0 +1,45 @@
+---
+import { getContent, HTML_LANG, type Locale } from "../i18n/content";
+import { PAGE_PATHS, type PageId } from "../i18n/pages";
+
+interface Props {
+  locale: Locale;
+  page: PageId;
+  surface?: "dark" | "light";
+  class?: string;
+}
+
+const { locale, page, surface = "dark", class: className } = Astro.props;
+const { header } = getContent(locale);
+
+const languages: { code: Locale; name: string }[] = [
+  { code: "en", name: "English" },
+  { code: "pt", name: "Português" },
+];
+
+const colors =
+  surface === "dark"
+    ? "text-soft decoration-blue-light hover:text-blue-light aria-[current]:text-white"
+    : "text-line-strong decoration-blue hover:text-blue aria-[current]:text-black";
+---
+
+<nav
+  aria-label={header.language}
+  class:list={["flex items-center gap-1 font-mono text-code", className]}
+>
+  {languages.map(({ code, name }) => (
+    <a
+      href={PAGE_PATHS[page][code]}
+      lang={HTML_LANG[code]}
+      hreflang={HTML_LANG[code]}
+      aria-current={code === locale ? "page" : undefined}
+      class:list={[
+        "inline-flex min-h-11 items-center px-1.5 font-medium decoration-2 underline-offset-6 aria-[current]:underline",
+        colors,
+      ]}
+    >
+      {code.toUpperCase()}
+      <span class="sr-only">{name}</span>
+    </a>
+  ))}
+</nav>

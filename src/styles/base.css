@@ -6,6 +6,16 @@
     color-scheme: dark;
   }
 
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  /* The space of the scroll bar stays, in the colour of the menu, so nothing jumps. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+    background: var(--color-white);
+  }
+
   body {
     @apply bg-black font-sans text-body text-white;
   }

@@ -1,24 +1,54 @@
 :root {
   --page-margin: 1.25rem;
+  --page-max: calc(82rem + 2 * var(--page-margin));
+  --header-padding: 1rem;
+  --menu-icon-size: 2.75rem;
+  --header-height: calc(2 * var(--header-padding) + var(--menu-icon-size));
   --hero-size: clamp(1.75rem, calc((100vw - 2.5rem) / 8.3), 4.5rem);
   --lead-size: 1.125rem;
   --body-size: 1.0625rem;
   --button-size: 1rem;
   --label-size: 0.875rem;
+  /* Shrinks on the narrowest phones, where the longest typed word meets the menu button. */
+  --name-size: clamp(0.8125rem, 3.6vw, 0.875rem);
+  --menu-button-size: 1.0625rem;
+  --menu-size: clamp(2.25rem, 11.3vw, 2.75rem);
+  --menu-spacing: -0.03em;
+  --email-size: 1.125rem;
+  --social-size: 1rem;
+  --gradient-round: linear-gradient(
+    180deg,
+    var(--color-blue-deep) 0%,
+    var(--color-blue) 52%,
+    var(--color-blue-bright) 100%
+  );
 
   @variant tablet {
     --page-margin: 2.5rem;
+    --header-padding: 1.75rem;
+    --menu-icon-size: 3.25rem;
     --hero-size: clamp(4.5rem, calc((100vw - 5rem) / 8.6), 5.375rem);
     --lead-size: 1.25rem;
     --body-size: 1.125rem;
     --button-size: 1.0625rem;
     --label-size: 0.9375rem;
+    --name-size: clamp(0.9375rem, 2.1vw, 1.0625rem);
+    --menu-button-size: 1.25rem;
+    --menu-size: 5.25rem;
+    --menu-spacing: -0.035em;
+    --email-size: 1.625rem;
+    --social-size: 1.1875rem;
   }
 
   @variant desktop {
     --page-margin: 4rem;
     /* Smaller at 1100px, so the title and the buttons fit side by side. */
     --hero-size: clamp(3.5rem, 5vw, 4.5rem);
+    /* Smaller on low laptop screens, so the menu fits without scrolling. */
+    --menu-size: clamp(2.75rem, 7.5vh, 3.875rem);
+    --menu-spacing: -0.02em;
+    --email-size: 1.25rem;
+    --social-size: 1rem;
   }
 }
 
@@ -55,11 +85,18 @@
 
   --animate-*: initial;
   --animate-rise: rise 1s var(--ease-out) both;
+  --animate-blink: blink 1s steps(1) infinite;
 
   @keyframes rise {
     from {
       opacity: 0;
       translate: 0 1.5rem;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
     }
   }
 }
@@ -82,7 +119,24 @@
   --text-button--line-height: 1.4;
   --text-label: var(--label-size);
   --text-label--line-height: 1.4;
+  --text-code: 0.9375rem;
+  --text-code--line-height: 1.4;
+  --text-name: var(--name-size);
+  --text-name--line-height: 1.4;
+  --text-name--letter-spacing: 0.06em;
+  --text-menu-button: var(--menu-button-size);
+  --text-menu-button--line-height: 1.4;
+  --text-menu-button--letter-spacing: -0.02em;
+  --text-menu: var(--menu-size);
+  --text-menu--line-height: 1;
+  --text-menu--letter-spacing: var(--menu-spacing);
+  --text-email: var(--email-size);
+  --text-email--line-height: 1.4;
+  --text-email--letter-spacing: -0.02em;
+  --text-social: var(--social-size);
+  --text-social--line-height: 1.4;
+  --text-social--letter-spacing: -0.02em;
 
   --spacing-side: var(--page-margin);
-  --container-page: calc(82rem + 2 * var(--page-margin));
+  --container-page: var(--page-max);
 }

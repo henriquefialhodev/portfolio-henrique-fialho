@@ -1,0 +1,265 @@
+---
+import { Image } from "astro:assets";
+import ArrowIcon from "../assets/icons/arrow.svg";
+import aboutPhoto from "../assets/images/menu/menu-about.webp";
+import contactPhoto from "../assets/images/menu/menu-contact.webp";
+import howPhoto from "../assets/images/menu/menu-how-i-work.webp";
+import workPhoto from "../assets/images/menu/menu-portfolio.webp";
+import servicesPhoto from "../assets/images/menu/menu-what-i-do.webp";
+import { EMAIL, SOCIAL_LINKS } from "../data/contacts";
+import { getContent, type Locale } from "../i18n/content";
+import { PAGE_PATHS, type PageId } from "../i18n/pages";
+import Button from "./Button.astro";
+import LanguageSwitch from "./LanguageSwitch.astro";
+import MenuIcon from "./MenuIcon.astro";
+
+interface Props {
+  locale: Locale;
+  page: PageId;
+}
+
+const { locale, page } = Astro.props;
+const { header, menu } = getContent(locale);
+const home = PAGE_PATHS.home[locale];
+
+const links = [
+  { name: menu.links.about, anchor: "#about", photo: aboutPhoto },
+  { name: menu.links.services, anchor: "#services", photo: servicesPhoto },
+  { name: menu.links.work, anchor: "#work", photo: workPhoto },
+  { name: menu.links.how, anchor: "#how", photo: howPhoto },
+  { name: menu.links.contact, anchor: "#start", photo: contactPhoto },
+];
+---
+
+<dialog
+  id="menu"
+  aria-label={header.menu}
+  class="menu m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-white text-black open:grid"
+>
+  <div class="absolute inset-x-0 top-0 z-10">
+    <div class="mx-auto flex max-w-page items-center justify-between px-side py-4 tablet:py-7 desktop:justify-end">
+      <p class="font-mono text-name font-semibold uppercase desktop:hidden">
+        {header.name.replace(":", "")}
+      </p>
+      <button
+        type="button"
+        commandfor="menu"
+        command="close"
+        class="flex cursor-pointer items-center gap-2.5 rounded-pill font-heading text-menu-button font-semibold text-blue tablet:gap-3.5"
+        data-menu-close
+      >
+        {header.close}
+        <MenuIcon />
+      </button>
+    </div>
+  </div>
+
+  <div class="photos sticky top-0 hidden h-dvh overflow-hidden desktop:block">
+    {links.map(({ photo }, index) => (
+      <div
+        class="photo absolute inset-0 overflow-hidden"
+        data-menu-photo
+        data-state={index === 0 ? "current" : undefined}
+      >
+        <Image
+          src={photo}
+          alt=""
+          widths={[600, 840, 1024]}
+          sizes="(min-width: 90rem) calc(50vw - 7.5rem), 42vw"
+          class="size-full object-cover"
+        />
+      </div>
+    ))}
+  </div>
+
+  <div class="flex flex-col overflow-clip px-side pt-27 pb-7 tablet:pt-34 tablet:pb-14 desktop:pt-16 desktop:pb-12 desktop:pl-20">
+    <p class="rise mb-1 text-label font-medium text-line-strong tablet:mb-2 tablet:text-button">
+      {menu.discover}
+    </p>
+    <nav aria-label={menu.label}>
+      <ul class="desktop:flex desktop:flex-col desktop:items-start">
+        {links.map(({ name, anchor }, index) => (
+          <li class="rise" style={`--n: ${index + 5}`}>
+            <a
+              href={home + anchor}
+              class="block border-b border-soft pt-2.75 pb-3.25 font-heading text-menu font-semibold hover:text-blue tablet:pt-4 tablet:pb-5 desktop:border-black desktop:pt-1.5 desktop:pb-2"
+              data-menu-link
+            >
+              {name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div
+      class="rise mt-auto flex flex-col gap-3 pt-10 desktop:flex-row desktop:items-end desktop:justify-between desktop:gap-8 desktop:pt-6"
+      style="--n: 11"
+    >
+      <div class="flex flex-col items-start gap-1 desktop:gap-2">
+        <div class="flex w-full items-center justify-between">
+          <p class="text-label font-medium text-line-strong">{menu.contact}</p>
+          <LanguageSwitch
+            locale={locale}
+            page={page}
+            surface="light"
+            class="desktop:hidden"
+          />
+        </div>
+        <a
+          href={`mailto:${EMAIL}`}
+          class="inline-flex min-h-11 items-center font-heading text-email font-semibold hover:text-blue"
+        >
+          {EMAIL}
+        </a>
+        <Button href={`${home}#start`} class="mt-1">
+          {menu.cta}
+        </Button>
+      </div>
+
+      <div class="desktop:-mb-3">
+        <p class="hidden text-label font-medium text-line-strong desktop:block">
+          {menu.social}
+        </p>
+        <ul class="flex flex-wrap gap-x-4 font-heading text-social font-semibold tablet:gap-x-7 desktop:gap-x-4">
+          {SOCIAL_LINKS.map(({ name, url }) => (
+            <li>
+              <a
+                href={url}
+                class="inline-flex min-h-11 items-center gap-1.5 hover:text-blue"
+              >
+                <ArrowIcon
+                  class="size-4 text-blue desktop:size-4.5"
+                  stroke-width="2"
+                  aria-hidden="true"
+                />
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import "../scripts/menu";
+</script>
+
+<style>
+  .menu {
+    --focus: var(--color-blue);
+    --outside: max(0px, (100% - var(--page-max)) / 2);
+    --button-x: calc(
+      100% - var(--outside) - var(--page-margin) - var(--menu-icon-size) / 2
+    );
+    --button-y: calc(var(--header-padding) + var(--menu-icon-size) / 2);
+
+    color-scheme: light;
+  }
+
+  .menu[open] {
+    animation: menu-open 0.8s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+
+  .menu[data-closing] {
+    animation: menu-close 0.6s cubic-bezier(0.6, 0, 0.2, 1) 0.2s both;
+    pointer-events: none;
+  }
+
+  @keyframes menu-open {
+    from {
+      clip-path: circle(0% at var(--button-x) var(--button-y));
+    }
+
+    to {
+      clip-path: circle(160% at var(--button-x) var(--button-y));
+    }
+  }
+
+  @keyframes menu-close {
+    from {
+      clip-path: circle(160% at var(--button-x) var(--button-y));
+    }
+
+    to {
+      clip-path: circle(0% at var(--button-x) var(--button-y));
+    }
+  }
+
+  .rise {
+    animation: menu-rise 0.7s var(--ease-out) both;
+    animation-delay: calc(var(--n, 0) * 70ms);
+  }
+
+  @keyframes menu-rise {
+    from {
+      opacity: 0;
+      translate: 0 2.5rem;
+    }
+  }
+
+  .photos {
+    animation: photo-settle 1.4s var(--ease-out) both;
+  }
+
+  .photo {
+    visibility: hidden;
+  }
+
+  .photo[data-state] {
+    visibility: visible;
+  }
+
+  .photo[data-state="current"] {
+    z-index: 1;
+  }
+
+  .photo[data-direction="up"] {
+    animation: photo-up 0.6s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+
+  .photo[data-direction="down"] {
+    animation: photo-down 0.6s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+
+  .photo[data-direction] img {
+    animation: photo-settle 0.9s var(--ease-out) both;
+  }
+
+  @keyframes photo-up {
+    from {
+      clip-path: inset(100% 0 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes photo-down {
+    from {
+      clip-path: inset(0 0 100%);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes photo-settle {
+    from {
+      scale: 1.13;
+    }
+  }
+
+  @media (width >= 68.75rem) {
+    .menu {
+      grid-template-columns:
+        calc(var(--outside) + min(100%, var(--page-max)) * 0.41667)
+        minmax(0, 1fr)
+        var(--outside);
+    }
+  }
+</style>
