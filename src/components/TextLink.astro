@@ -1,0 +1,51 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import ArrowIcon from "../assets/icons/arrow.svg";
+
+interface Props extends HTMLAttributes<"a"> {
+  href: string;
+}
+
+const { class: className, ...attributes } = Astro.props;
+---
+
+<a
+  class:list={[
+    "text-link group inline-flex min-h-11 items-center gap-3.5 text-body font-bold hover:text-blue-light",
+    className,
+  ]}
+  {...attributes}
+>
+  <slot />
+  <ArrowIcon
+    class="size-5 rotate-90 text-blue-light transition-transform duration-300 ease-out group-hover:translate-0.5"
+    aria-hidden="true"
+  />
+</a>
+
+<style>
+  .text-link {
+    position: relative;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--color-blue-light) 70%, transparent);
+    transition: color 0.25s;
+  }
+
+  /* Leaves to the right and comes in from the left, so the line is drawn again. */
+  .text-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--color-blue-light);
+    scale: 0 1;
+    transform-origin: right;
+    transition: scale 0.45s var(--ease-out);
+  }
+
+  .text-link:hover::after,
+  .text-link:focus-visible::after {
+    scale: 1;
+    transform-origin: left;
+  }
+</style>
