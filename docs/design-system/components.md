@@ -58,12 +58,27 @@ Every target is at least 44px high. The focus is a 2px `blue-light` outline, 6px
 - Desktop and tablet: the section stays in place for four steps, 560px of scroll each. The ball comes out of the shadow, the number rolls, the text changes, four lines fill up. The lines are buttons.
 - Phone: a list, each step with its own ball.
 
-## Form (`start-your-project`, screens `-error`, `-step-2`, `-step-3`, `-sent`, `scripts/start-form.js`)
+## Form (`start-your-project`, screens `-error`, `-pages`, `-step-2`, `-step-3`, `-sent`, `scripts/start-form.js`)
 
 - Three steps. The visitor can go back without losing anything. Each step is checked before the next, the error is written next to the field and the focus goes there.
-- Required: at least one need, the text about the business, the name and the email. The phone is required only to be answered by WhatsApp.
+- The first step takes one answer only. A new website and a redesign also ask how many pages, right below. The other answers do not, and that field is not sent.
+- Required: the need, the number of pages when it is asked, the text about the business, the name and the email. The phone is required only to be answered by WhatsApp.
 - Coming from the page of a service, that service is already chosen.
 - Without JavaScript the three steps show one below the other and the form still works.
+
+### Against automatic messages
+
+- A hidden field that people never see. When it comes filled in, the message is rejected and no email is sent. It has no label for screen readers and cannot be reached with the keyboard.
+- The spam filter of Netlify checks every message that is left.
+- No puzzle to solve. It is added only if spam still gets through, because it makes real visitors give up and sends their data to one more company.
+- The visitor sees the same thank you message in every case, so a rejected sender learns nothing.
+
+### Data of the visitors
+
+- The form asks only for what is needed to answer. No new field without a reason.
+- The sentence about the use of the data and the link to Privacy stay next to the send button.
+- The answers never go to the address of the page, the statistics or the logs.
+- Nothing is used for advertising or newsletters.
 
 ## Footer (`footer`)
 

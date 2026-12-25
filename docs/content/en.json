@@ -162,12 +162,18 @@
   "start": {
     "title": "Start your",
     "accent": "project.",
-    "lead": "Three short questions, no commitment. The more you tell me, the better I can answer.",
+    "lead": "Three short steps, no commitment. The more you tell me, the better I can answer.",
     "count": "Step # of 3",
     "direct": "Prefer to write directly?",
     "need": {
       "title": "What do you need?",
-      "hint": "Choose one or more.",
+      "pagesTitle": "How many pages do you want?",
+      "pages": [
+        "Up to 5",
+        "6 to 10",
+        "More than 10",
+        "Not sure yet"
+      ],
       "options": [
         "A new website",
         "A redesign of my website",
@@ -202,7 +208,8 @@
     "messages": {
       "count": "Step # of 3",
       "sent": "Sent",
-      "need": "Choose at least one, even if you are not sure.",
+      "need": "Choose one, even if you are not sure.",
+      "pages": "Choose one, a guess is fine.",
       "about": "Write one or two sentences about the business.",
       "name": "Write your name.",
       "email": "Write your email.",
@@ -436,7 +443,7 @@
         "rows": [
           {
             "source": "Form",
-            "data": "What you need, what your business does, your name and your email. The business name, the website or Instagram and the phone, only if you fill them in.",
+            "data": "What you need, how many pages, what your business does, your name and your email. The business name, the website or Instagram and the phone, only if you fill them in.",
             "why": "To reply to you and prepare a proposal."
           },
           {
@@ -465,7 +472,7 @@
       {
         "title": "Who else handles it",
         "text": [
-          "Netlify hosts this site and receives what you send through the form.",
+          "Netlify hosts this site and receives what you send through the form. Each message is checked for spam by a filter called Akismet.",
           "[To confirm: the provider of the email address and the statistics tool]"
         ]
       },
@@ -479,7 +486,9 @@
       {
         "title": "How long I keep it",
         "text": [
-          "[To confirm: how long requests are kept when they do not become a project, and when they do]"
+          "If your request does not become a project, I delete your data 12 months after our last contact, at the latest.",
+          "If it does, I keep the data while we work together and delete it 12 months after our last contact, at the latest. Invoices and the documents that support them are kept for 10 years, as Portuguese tax law requires.",
+          "You can ask me to delete your data sooner. I will do it, except for what the law makes me keep."
         ]
       },
       {
