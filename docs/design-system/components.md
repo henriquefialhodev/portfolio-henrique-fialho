@@ -1,6 +1,6 @@
 # Components
 
-The exact values of each one are in `design/reference/`. The names in brackets are the files to open.
+The names in brackets are the design files each part was built from. They are kept outside this repository.
 
 ## Buttons
 
