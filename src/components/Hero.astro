@@ -41,34 +41,43 @@ const titleLines = splitTitle(hero.title);
     />
   </div>
 
+  <canvas
+    class="passage-canvas absolute inset-0 size-full"
+    aria-hidden="true"
+  ></canvas>
+
   <div class="passage-text text relative">
     <div class="mx-auto flex max-w-page flex-col gap-7 px-side pb-6 tablet:gap-11 tablet:pb-16 desktop:flex-row desktop:items-end desktop:justify-between">
-      <h1 class="animate-rise font-heading text-hero font-semibold">
-        {titleLines.map((line) => (
-          <>
-            <span class="block whitespace-nowrap">
-              {line.map((part) =>
-                part.isAccent ? (
-                  <em class="font-accent text-[1.08em] leading-[0] font-normal tracking-[-0.01em] text-blue-light">
-                    {part.text}
-                  </em>
-                ) : (
-                  part.text
-                ),
-              )}
-            </span>{" "}
-          </>
-        ))}
-      </h1>
-      <div class="flex animate-rise flex-col gap-2.5 [animation-delay:0.3s] tablet:flex-row tablet:gap-3 desktop:mb-[clamp(0rem,100svh_-_44rem,2.25rem)] desktop:shrink-0">
-        <Button href="#start">{hero.primary}</Button>
-        <Button href="#work" variant="glass">
+      <div class="passage-fade">
+        <h1 class="animate-rise font-heading text-hero font-semibold">
+          {titleLines.map((line) => (
+            <>
+              <span class="block whitespace-nowrap">
+                {line.map((part) =>
+                  part.isAccent ? (
+                    <em class="font-accent text-[1.08em] leading-[0] font-normal tracking-[-0.01em] text-blue-light">
+                      {part.text}
+                    </em>
+                  ) : (
+                    part.text
+                  ),
+                )}
+              </span>{" "}
+            </>
+          ))}
+        </h1>
+      </div>
+      <div class="flex animate-rise flex-col gap-2.5 [animation-delay:0.3s] [animation-fill-mode:backwards] tablet:flex-row tablet:gap-3 desktop:mb-[clamp(0rem,100svh_-_44rem,2.25rem)] desktop:shrink-0">
+        <Button class="passage-fade" href="#start">
+          {hero.primary}
+        </Button>
+        <Button class="passage-fade" href="#work" variant="glass">
           {hero.secondary}
         </Button>
       </div>
     </div>
 
-    <div class="mx-auto hidden max-w-page px-side desktop:block">
+    <div class="passage-fade mx-auto hidden max-w-page px-side desktop:block">
       <ul class="grid grid-cols-4 gap-6 border-t border-line pt-6 pb-8">
         {hero.services.map((service, index) => (
           <li class="flex flex-col gap-1.5">
@@ -85,6 +94,10 @@ const titleLines = splitTitle(hero.title);
     </div>
   </div>
 </section>
+
+<script>
+  import "../scripts/portrait/start";
+</script>
 
 <style>
   /* Darkens the photo behind the title, wherever the title lands on it. */

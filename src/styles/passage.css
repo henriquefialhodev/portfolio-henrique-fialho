@@ -3,7 +3,8 @@
  * parts of that way. Without support, with less motion or on a low screen, they
  * are two still sections, one after the other.
  */
-[data-layer="soft"] {
+[data-layer="soft"],
+.passage-canvas {
   display: none;
 }
 
@@ -47,6 +48,8 @@
     }
 
     .passage-text,
+    .passage-text::before,
+    .passage-fade,
     .passage-front,
     .passage-side,
     .passage [data-layer],
@@ -59,6 +62,12 @@
 
     .passage-text {
       animation-name: text-leaves;
+    }
+
+    /* Each part fades on its own. If the whole block did, the glass button would not see the photo behind it. */
+    .passage-text::before,
+    .passage-fade {
+      animation-name: text-fades;
     }
 
     .passage-front {
@@ -78,6 +87,17 @@
       .passage-front [data-layer="soft"] {
         animation-name: light-enters;
       }
+
+      /* The portrait in 3D covers the photo of the hero and shows the profile too. */
+      .passage-canvas {
+        display: block;
+        opacity: 0;
+        transition: opacity 0.6s;
+      }
+
+      .passage[data-portrait="ready"] .passage-canvas {
+        opacity: 1;
+      }
     }
 
     .passage-side {
@@ -86,6 +106,13 @@
 
     .passage-side [data-layer="soft"] {
       animation-name: side-clears;
+    }
+
+    @variant desktop {
+      .passage[data-portrait="ready"] .passage-side {
+        animation: none;
+        opacity: 0;
+      }
     }
 
     .passage-line {
@@ -102,7 +129,8 @@
     }
 
     /* With the keyboard, the text that has the focus is always visible. */
-    .passage-text:has(:focus-visible) {
+    .passage-text:has(:focus-visible)::before,
+    .passage-text:has(:focus-visible) .passage-fade {
       opacity: 1 !important;
     }
 
@@ -116,21 +144,30 @@
 /* After it fades, the text leaves the screen, so the keyboard scrolls back to it. */
 @keyframes text-leaves {
   2% {
-    opacity: 1;
     translate: 0;
   }
 
   16%,
   20% {
-    opacity: 0;
     translate: 0 -1.75rem;
     pointer-events: none;
   }
 
   100% {
-    opacity: 0;
     translate: 0 min(var(--passage) * -0.8, -100svh);
     pointer-events: none;
+  }
+}
+
+@keyframes text-fades {
+  0%,
+  2% {
+    opacity: 1;
+  }
+
+  16%,
+  100% {
+    opacity: 0;
   }
 }
 
