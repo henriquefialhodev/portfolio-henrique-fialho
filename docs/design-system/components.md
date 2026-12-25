@@ -68,8 +68,19 @@ In `src/scripts/portrait/`, `start.ts` decides when the 3D portrait loads and li
 ## Ribbons (`ribbons`)
 
 - Two crossed ribbons that never stop at the edges: the blue one with the services and small pictures, the white one with five qualities.
-- 34px per second. The scroll pushes them a little faster, up to 220px per second more. They stop under the pointer.
+- 34px per second. The scroll pushes them a little faster, up to 220px per second more, and backwards when the page goes up. They stop under the pointer.
+- The texts repeat until they fill a screen of 3840px, so a ribbon never has a gap.
 - They are decoration and hidden from screen readers.
+- The CSS moves them. JavaScript only adds the push of the scroll, so they also run without it.
+
+The ribbons are in `src/components/Ribbons.astro` and the push in `src/scripts/ribbons.ts`. The pictures are in `src/assets/images/ribbons/`, one for each language when they have text.
+
+## Glow
+
+- The blue light behind a section. `strength` says how strong it is in the middle, and the class gives the place and the size.
+- A fine grain over it breaks the bands that a soft light shows on black.
+
+It is in `src/components/Glow.astro`.
 
 ## Service list (`what-i-do`, `scripts/services.js`)
 

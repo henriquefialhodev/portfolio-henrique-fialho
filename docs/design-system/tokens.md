@@ -31,7 +31,7 @@
 | Font | Weights | Use |
 |---|---|---|
 | Host Grotesk | 600, 700 | 700 for section titles, 600 for the hero title and names |
-| DM Serif Display Italic | 400 | Only the accent word of a title, in `blue-light`, at 1.08em |
+| DM Serif Display Italic | 400 | Only the accent word of a title, in `blue-light`, or in white on the blue ribbon, at 1.08em |
 | Manrope | 400 to 700 | Body text and buttons |
 | Geist Mono | 400 to 600 | Name in the header, labels, numbers |
 
@@ -45,6 +45,8 @@ The fonts are served by the site itself, in WOFF2, with only the weights in the 
 | Service page title | 44 to 68 | 92 to 124 | 88 to 148 | -0.035em | 0.9 |
 | Service name in the list | 38 | 60 | 72 | -0.035em | 1 |
 | Step name | 34 | 50 | 56 to 60 | -0.035em | 1 |
+| Service name in the ribbon | 36 | 46 | 52 | -0.035em | 1 |
+| Quality in the ribbon | 20 | 25 | 28 | -0.025em | 1 |
 | Lead | 18 | 20 to 21 | 20 to 22 | 0 | 1.55 |
 | Body | 17 | 18 to 20 | 18 to 20 | 0 | 1.55 |
 | Label | 13 to 14 | 15 | 15 | 0 to 0.06em | 1.4 |
