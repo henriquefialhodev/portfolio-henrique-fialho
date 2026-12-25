@@ -13,6 +13,8 @@ The names in brackets are the design files each part was built from. They are ke
 
 Every target is at least 44px high. The focus is a 2px `blue-light` outline, 6px away.
 
+The main and the glass buttons are in `src/components/Button.astro`.
+
 ## Header (`hero`)
 
 - Name on the left, language and menu on the right. On phone the language is inside the open menu.
@@ -99,6 +101,7 @@ Every target is at least 44px high. The focus is a 2px `blue-light` outline, 6px
 - The content of every section comes in each time the section is reached, going down or up.
 - The attributes are explained at the top of the script. A watched group must have a height of its own, or it disappears while it is still on the screen.
 - Without JavaScript everything is visible.
+- In the site it is `src/scripts/reveal.ts`, with its styles in `src/styles/reveal.css`.
 
 ## Reduced motion
 

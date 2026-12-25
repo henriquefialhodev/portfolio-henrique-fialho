@@ -1,2 +1,5 @@
 /* Only src/ is scanned, so words in docs/ do not become styles. */
 @import "tailwindcss" source("..");
+@import "./tokens.css";
+@import "./base.css";
+@import "./reveal.css";

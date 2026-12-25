@@ -33,12 +33,18 @@ npm run dev
 
 ## Structure
 
-| Path                  | What it has                                   |
-| --------------------- | --------------------------------------------- |
-| `src/pages/`          | One file per address                          |
-| `src/styles/`         | Global styles and the Tailwind import         |
-| `docs/design-system/` | Brand, tokens, components and page addresses  |
-| `docs/content/`       | Every text of the site, one file per language |
+| Path                  | What it has                                             |
+| --------------------- | ------------------------------------------------------- |
+| `public/`             | The icons of the site, served as they are               |
+| `src/pages/`          | One file per address. Portuguese is in `pt/`            |
+| `src/layouts/`        | The part every page shares, with the head and the fonts |
+| `src/components/`     | The parts of the pages                                  |
+| `src/i18n/`           | Reads the texts of each language                        |
+| `src/scripts/`        | Small scripts that run in the browser                   |
+| `src/styles/`         | Tokens, base styles and the entrance of the content     |
+| `src/assets/`         | Icons and images that go through the build              |
+| `docs/design-system/` | Brand, tokens, components and page addresses            |
+| `docs/content/`       | Every text of the site, one file per language           |
 
 ## Decisions
 
@@ -46,3 +52,5 @@ npm run dev
 - **TypeScript stays on version 6.** `@astrojs/check` and `typescript-eslint` do not accept version 7 yet.
 - **`eslint-plugin-jsx-a11y-x` instead of `eslint-plugin-jsx-a11y`.** The original does not declare support for ESLint 10.
 - **Tailwind reads only `src/`.** Words in the documentation cannot create unused styles.
+- **The texts are read from `docs/content/`.** There is one copy only, and a missing key fails the type check.
+- **The fonts come from the site itself.** They are downloaded during the build, so no visitor contacts another server.
