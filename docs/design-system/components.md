@@ -13,7 +13,7 @@ The names in brackets are the design files each part was built from. They are ke
 
 Every target is at least 44px high. The focus is a 2px `blue-light` outline, 6px away.
 
-The main and the glass buttons are in `src/components/Button.astro`.
+The main and the glass buttons are in `src/components/Button.astro`, the text link in `src/components/TextLink.astro`.
 
 ## Header (`hero`)
 
@@ -45,7 +45,7 @@ The menu is in `src/components/Menu.astro`, the icon in `MenuIcon.astro` and the
 - The four sides of the photo fade out into the background. The blue light is part of the photo.
 - The four services are listed at the bottom on desktop only.
 
-The hero is in `src/components/Hero.astro`. The measures of the photo are the `--photo-*` variables in `src/styles/tokens.css`.
+The hero is in `src/components/Hero.astro` and the box of the photo in `src/components/Portrait.astro`. The measures of the photo are the `--photo-*` variables in `src/styles/tokens.css`.
 
 ## Portrait and About me (`hero`, `about-me`, screens `hero-to-about-1` to `5`)
 
@@ -53,6 +53,14 @@ The hero is in `src/components/Hero.astro`. The measures of the photo are the `-
 - Desktop: WebGL, in `scripts/portrait-scroll.js`. The portrait also turns a few degrees towards the pointer, before the scroll starts. The eyes never move on their own.
 - Phone and tablet: no WebGL. Three layers over the photo change opacity with the scroll: `front-soft` from .06 to .42, `side-soft` from .46 to .58, `side` from .58 to .74 of the way.
 - The photo is in the HTML and shows first. The WebGL files load after it and only on desktop.
+- Without WebGL, desktop uses layers too: the photo goes dark, the blue light comes in and the profile comes out of it.
+- The About text enters from .62 of the way, one line after the other. It follows the scroll, so it also goes back with it.
+- The passage is CSS only. Without support for scroll-linked animations, with less motion or on a screen lower than 512px, the hero and About me are two still sections, one after the other.
+- The texts stay in the page for screen readers. The focus of the keyboard takes the page to the text it is in.
+- `#about` stops at the end of the way, with the text visible.
+- On low screens the profile gets smaller, so the text never covers the face. With almost no room, it is not shown.
+
+About me is in `src/components/About.astro` and the passage in `src/styles/passage.css`. Its length is `--passage` and the measures of the profile are the `--profile-*` variables, in `src/styles/tokens.css`.
 
 ## Ribbons (`ribbons`)
 

@@ -40,7 +40,8 @@ The fonts are served by the site itself, in WOFF2, with only the weights in the 
 | Style | Phone | Tablet | Desktop | Letter spacing | Line height |
 |---|---|---|---|---|---|
 | Hero title | 42 | 86 | 72 | -0.035em | 0.98 |
-| Section title | 52 to 60 | 96 to 100 | 112 | -0.035em | 0.88 |
+| Section title | 52 to 60 | 96 to 112 | 112 | -0.035em | 0.88 |
+| Greeting in About me | 26 | 34 | 38 | -0.03em | 1.15 |
 | Service page title | 44 to 68 | 92 to 124 | 88 to 148 | -0.035em | 0.9 |
 | Service name in the list | 38 | 60 | 72 | -0.035em | 1 |
 | Step name | 34 | 50 | 56 to 60 | -0.035em | 1 |
@@ -80,3 +81,4 @@ Sizes are in px at the design widths. Use `rem` and `clamp()` between them. Noth
 | Page change | `cubic-bezier(.6, 0, .2, 1)` in 0.62s, then `cubic-bezier(.7, 0, .2, 1)` out 0.7s |
 | Entrance | 1s, each element 85ms after the previous one |
 | Hover | 0.25 to 0.45s |
+| Way from the hero to About me | 780px of scroll on phone, 960px on tablet, 1400px on desktop |

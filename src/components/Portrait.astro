@@ -1,0 +1,120 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage, Image } from "astro:assets";
+import type { HTMLAttributes } from "astro/types";
+
+interface Source {
+  src: ImageMetadata;
+  widths: number[];
+  sizes: string;
+}
+
+interface Photo {
+  phone: Source;
+  tablet: Source;
+  desktop: Source;
+}
+
+interface Props extends HTMLAttributes<"div"> {
+  sharp: Photo;
+  soft: Photo;
+  alt: string;
+  isFirstScreen?: boolean;
+}
+
+const {
+  sharp,
+  soft,
+  alt,
+  isFirstScreen = false,
+  class: className,
+  ...attributes
+} = Astro.props;
+
+const layers = await Promise.all(
+  [
+    { name: "sharp", photo: sharp, alt },
+    { name: "soft", photo: soft, alt: "" },
+  ].map(async (layer) => ({
+    ...layer,
+    tablet: await getImage(layer.photo.tablet),
+    desktop: await getImage(layer.photo.desktop),
+  })),
+);
+---
+
+<div class:list={["portrait absolute inset-0", className]} {...attributes}>
+  <div class:list={["photo", { "grows-in": isFirstScreen }]}>
+    {layers.map((layer) => (
+      <picture data-layer={layer.name}>
+        <source
+          media="(width >= 68.75rem)"
+          srcset={layer.desktop.srcSet.attribute}
+          sizes={layer.desktop.attributes.sizes}
+        />
+        <source
+          media="(width >= 43.75rem)"
+          srcset={layer.tablet.srcSet.attribute}
+          sizes={layer.tablet.attributes.sizes}
+        />
+        <Image
+          {...layer.photo.phone}
+          alt={layer.alt}
+          class="absolute inset-0 size-full"
+          priority={isFirstScreen && layer.name === "sharp"}
+        />
+      </picture>
+    ))}
+  </div>
+</div>
+
+<style>
+  /* The photo is measured from the room it has, not from the screen. */
+  .portrait {
+    container-type: size;
+  }
+
+  /* Every side of the photo fades out, so its edges never show. */
+  .photo {
+    --width: calc(var(--photo-height) * var(--photo-ratio));
+
+    position: absolute;
+    top: var(--photo-top);
+    left: calc(50% + var(--width) * var(--photo-shift));
+    width: var(--width);
+    height: var(--photo-height);
+    translate: -50%;
+    mask:
+      linear-gradient(
+          to right,
+          transparent,
+          #000 var(--photo-side) calc(100% - var(--photo-side)),
+          transparent
+        )
+        intersect,
+      linear-gradient(
+        transparent,
+        #000 14% 70%,
+        rgb(0 0 0 / 0.3) 82%,
+        transparent 90%
+      );
+  }
+
+  /* With almost no room, the photo would be the size of an icon. */
+  @container (height < 7rem) {
+    .photo {
+      display: none;
+    }
+  }
+
+  .grows-in {
+    animation: photo-in 1.6s var(--ease-out) both;
+  }
+
+  @keyframes photo-in {
+    from {
+      opacity: 0.4;
+      scale: 0.92;
+    }
+  }
+</style>
