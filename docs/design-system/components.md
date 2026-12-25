@@ -50,17 +50,20 @@ The hero is in `src/components/Hero.astro` and the box of the photo in `src/comp
 ## Portrait and About me (`hero`, `about-me`, screens `hero-to-about-1` to `5`)
 
 - The hero stays in place while the page scrolls 1400px (desktop), 960px (tablet) or 780px (phone). The portrait goes dark and out of focus and comes back in profile. The hero text leaves and the About text enters.
-- Desktop: WebGL, in `scripts/portrait-scroll.js`. The portrait also turns a few degrees towards the pointer, before the scroll starts. The eyes never move on their own.
+- Desktop: a 3D portrait in WebGL, in `src/scripts/portrait/`. It follows the scroll, and before the scroll starts it also turns a few degrees towards the pointer. The eyes never move on their own.
 - Phone and tablet: no WebGL. Three layers over the photo change opacity with the scroll: `front-soft` from .06 to .42, `side-soft` from .46 to .58, `side` from .58 to .74 of the way.
-- The photo is in the HTML and shows first. The WebGL files load after it and only on desktop.
-- Without WebGL, desktop uses layers too: the photo goes dark, the blue light comes in and the profile comes out of it.
+- The photo is in the HTML and shows first. The 3D portrait loads after the page, only on desktop, and takes the place of the photo when it is ready.
+- The 3D portrait is not loaded with less motion, with the data saver on or on a screen lower than 512px. It draws only while something moves, and with fewer pixels when the graphics card is slow.
+- Without the 3D portrait, desktop uses layers too: the photo goes dark, the blue light comes in and the profile comes out of it.
 - The About text enters from .62 of the way, one line after the other. It follows the scroll, so it also goes back with it.
-- The passage is CSS only. Without support for scroll-linked animations, with less motion or on a screen lower than 512px, the hero and About me are two still sections, one after the other.
+- The layers and the texts are CSS only. Without support for scroll-linked animations, with less motion or on a screen lower than 512px, the hero and About me are two still sections, one after the other.
 - The texts stay in the page for screen readers. The focus of the keyboard takes the page to the text it is in.
 - `#about` stops at the end of the way, with the text visible.
 - On low screens the profile gets smaller, so the text never covers the face. With almost no room, it is not shown.
 
 About me is in `src/components/About.astro` and the passage in `src/styles/passage.css`. Its length is `--passage` and the measures of the profile are the `--profile-*` variables, in `src/styles/tokens.css`.
+
+In `src/scripts/portrait/`, `start.ts` decides when the 3D portrait loads and listens to the pointer and the scroll, `scene.ts` places the parts and draws them, `shaders.ts` has the light, the blur and the edges, and `webgl.ts` has the small tools to talk to the graphics card. The model and its images are in `src/assets/images/portrait/`.
 
 ## Ribbons (`ribbons`)
 
