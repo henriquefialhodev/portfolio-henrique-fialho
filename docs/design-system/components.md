@@ -99,7 +99,7 @@ The main and the glass buttons are in `src/components/Button.astro`.
 ## Entrance of the content (`scripts/reveal.js`)
 
 - The content of every section comes in each time the section is reached, going down or up.
-- The attributes are explained at the top of the script. A watched group must have a height of its own, or it disappears while it is still on the screen.
+- `data-scene` marks the group, `data-move` the movement and `--n` the place in the order. A watched group must have a height of its own, or it disappears while it is still on the screen.
 - Without JavaScript everything is visible.
 - In the site it is `src/scripts/reveal.ts`, with its styles in `src/styles/reveal.css`.
 
