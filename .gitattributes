@@ -1,1 +1,2 @@
+# LF on every system, so Prettier gives the same result on Windows and on Netlify.
 * text=auto eol=lf
