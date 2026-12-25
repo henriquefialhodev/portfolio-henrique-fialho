@@ -14,7 +14,7 @@ The language switch leads to the same page in the other language.
 
 ## Home, in order
 
-| Section | Anchor | Files in `design/` |
+| Section | Anchor | Design files |
 |---|---|---|
 | Hero | | `hero` |
 | About me | `#about` | `about-me`, `hero-to-about-1` to `5` |
