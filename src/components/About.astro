@@ -1,0 +1,88 @@
+---
+import desktopSoft from "../assets/images/about/about-glow.webp";
+import desktopSharp from "../assets/images/about/about-profile.webp";
+import phoneSoft from "../assets/images/about/phone-side-soft.webp";
+import phoneSharp from "../assets/images/about/phone-side.webp";
+import tabletSoft from "../assets/images/about/tablet-side-soft.webp";
+import tabletSharp from "../assets/images/about/tablet-side.webp";
+import { getContent, type Locale } from "../i18n/content";
+import Portrait from "./Portrait.astro";
+import TextLink from "./TextLink.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { about } = getContent(locale);
+
+// Keeps the first and the last name on the same line.
+const hello = about.hello.replace("Henrique Fialho", "Henrique\u00a0Fialho");
+---
+
+<section id="about" class="passage-about" aria-labelledby="about-title">
+  <div class="passage-pin relative isolate flex min-h-svh flex-col overflow-clip pt-(--about-top)">
+    <div class="passage-side relative flex-1 desktop:static">
+      <Portrait
+        class="profile"
+        alt={about.photoAlt}
+        sharp={{
+          phone: { src: phoneSharp, widths: [480, 780], sizes: "100vw" },
+          tablet: { src: tabletSharp, widths: [820, 1312], sizes: "100vw" },
+          desktop: {
+            src: desktopSharp,
+            widths: [1280, 1920],
+            sizes: "min(100vw, 160vh)",
+          },
+        }}
+        soft={{
+          phone: { src: phoneSoft, widths: [195], sizes: "100vw" },
+          tablet: { src: tabletSoft, widths: [273], sizes: "100vw" },
+          desktop: { src: desktopSoft, widths: [960], sizes: "100vw" },
+        }}
+      />
+    </div>
+
+    <div class="relative mx-auto grid w-full max-w-page gap-6.5 px-side pb-[8svh] tablet:grid-cols-[1fr_minmax(0,23.25rem)] tablet:items-end tablet:gap-6 desktop:grid-cols-[1fr_19.25rem] desktop:pb-[14svh]">
+      <div class="flex flex-col gap-3.5 tablet:gap-5.5">
+        <p class="passage-line font-mono text-label font-medium tracking-[0.05em] text-blue-light uppercase">
+          {about.label}
+        </p>
+        <h2 id="about-title" class="font-heading text-section font-bold">
+          <span style="--n: 1" class="passage-line inline-block tablet:block">
+            {about.title}
+          </span>{" "}
+          <em
+            style="--n: 2"
+            class="passage-line inline-block font-accent text-[1.08em] font-normal tracking-[-0.01em] text-blue-light tablet:block"
+          >
+            {about.accent}
+          </em>
+        </h2>
+      </div>
+      <div class="flex flex-col items-start gap-3 tablet:gap-4.5 desktop:mb-[13.5svh] desktop:gap-6">
+        <p
+          style="--n: 2"
+          class="passage-line font-heading text-hello font-semibold"
+        >
+          {hello}
+        </p>
+        <p style="--n: 3" class="passage-line text-body text-soft">
+          {about.text}
+        </p>
+        <TextLink class="passage-line" style="--n: 4" href="#work">
+          {about.link}
+        </TextLink>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .profile {
+    --photo-height: var(--profile-height);
+    --photo-top: var(--profile-top);
+    --photo-side: var(--profile-side);
+    --photo-shift: 0;
+  }
+</style>

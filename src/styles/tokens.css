@@ -5,6 +5,8 @@
   --menu-icon-size: 2.75rem;
   --header-height: calc(2 * var(--header-padding) + var(--menu-icon-size));
   --hero-size: clamp(1.75rem, calc((100vw - 2.5rem) / 8.3), 4.5rem);
+  --section-size: clamp(3.25rem, 15.4vw, 3.75rem);
+  --hello-size: 1.625rem;
   --lead-size: 1.125rem;
   --body-size: 1.0625rem;
   --button-size: 1rem;
@@ -26,6 +28,16 @@
     26%,
     (100cqw - var(--photo-height) * var(--photo-ratio)) * 4
   );
+  /* The photo of About me. On low screens it gets smaller, so the text never covers the face. */
+  --about-top: clamp(1rem, 100svh - 48rem, var(--header-height));
+  --profile-height: min(125cqw, 132cqh);
+  --profile-top: 0px;
+  --profile-side: min(
+    26%,
+    (100cqw - var(--profile-height) * var(--photo-ratio)) * 4
+  );
+  /* How far the page scrolls from the hero to About me. */
+  --passage: 48.75rem;
   --gradient-round: linear-gradient(
     180deg,
     var(--color-blue-deep) 0%,
@@ -38,6 +50,8 @@
     --header-padding: 1.75rem;
     --menu-icon-size: 3.25rem;
     --hero-size: clamp(4.5rem, calc((100vw - 5rem) / 8.6), 5.375rem);
+    --section-size: 7rem;
+    --hello-size: 2.125rem;
     --lead-size: 1.25rem;
     --body-size: 1.125rem;
     --button-size: 1.0625rem;
@@ -51,6 +65,10 @@
     --photo-ratio: 0.917;
     --photo-height: min(109cqw, 200cqh);
     --photo-top: calc(var(--photo-height) * -0.076);
+    --about-top: clamp(1rem, 100svh - 67rem, var(--header-height));
+    --profile-height: min(109cqw, 128cqh);
+    --profile-top: calc(var(--profile-height) * -0.076);
+    --passage: 60rem;
   }
 
   @variant desktop {
@@ -67,6 +85,10 @@
     --photo-top: calc(100cqh - var(--photo-height) * 0.975);
     --photo-shift: 0.171;
     --photo-side: 26%;
+    --hello-size: 2.375rem;
+    --profile-height: min(56.25cqw, 90cqh);
+    --profile-top: 0px;
+    --passage: 87.5rem;
   }
 }
 
@@ -129,6 +151,12 @@
   --text-hero: var(--hero-size);
   --text-hero--line-height: 0.98;
   --text-hero--letter-spacing: -0.035em;
+  --text-section: var(--section-size);
+  --text-section--line-height: 0.88;
+  --text-section--letter-spacing: -0.035em;
+  --text-hello: var(--hello-size);
+  --text-hello--line-height: 1.15;
+  --text-hello--letter-spacing: -0.03em;
   --text-lead: var(--lead-size);
   --text-lead--line-height: 1.55;
   --text-body: var(--body-size);

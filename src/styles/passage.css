@@ -1,0 +1,218 @@
+/*
+ * The way from the hero to About me, linked to the scroll. The percentages are
+ * parts of that way. Without support, with less motion or on a low screen, they
+ * are two still sections, one after the other.
+ */
+[data-layer="soft"] {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media screen and (height >= 32rem) and (prefers-reduced-motion: no-preference) {
+    .passage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .passage > * {
+      grid-area: 1 / 1;
+    }
+
+    .passage-hero {
+      position: sticky;
+      top: 0;
+      align-self: start;
+    }
+
+    /* It lies over the hero, so it must not take the clicks of its buttons. */
+    .passage-about {
+      margin-top: calc(var(--passage) * 0.44);
+      scroll-margin-top: calc(var(--passage) * -0.56);
+      pointer-events: none;
+    }
+
+    .passage-about::after {
+      content: "";
+      display: block;
+      height: calc(var(--passage) * 0.56);
+    }
+
+    .passage-pin {
+      position: sticky;
+      top: 0;
+    }
+
+    [data-layer="soft"] {
+      display: block;
+    }
+
+    .passage-text,
+    .passage-front,
+    .passage-side,
+    .passage [data-layer],
+    .passage-line {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0px var(--passage);
+    }
+
+    .passage-text {
+      animation-name: text-leaves;
+    }
+
+    .passage-front {
+      animation-name: front-leaves;
+    }
+
+    .passage-front [data-layer="soft"] {
+      animation-name: front-blurs;
+    }
+
+    /* On desktop the soft photo is only light, so the face goes dark before it comes. */
+    @variant desktop {
+      .passage-front [data-layer="sharp"] {
+        animation-name: front-darkens;
+      }
+
+      .passage-front [data-layer="soft"] {
+        animation-name: light-enters;
+      }
+    }
+
+    .passage-side {
+      animation-name: side-enters;
+    }
+
+    .passage-side [data-layer="soft"] {
+      animation-name: side-clears;
+    }
+
+    .passage-line {
+      --start: calc(0.62 + var(--n, 0) * 0.025);
+
+      animation-name: line-enters;
+      animation-range: calc(var(--passage) * var(--start))
+        calc(var(--passage) * (var(--start) + 0.1));
+    }
+
+    /* The focus on the link takes the page close to the end of the way. */
+    .passage-about a {
+      scroll-margin-bottom: calc(var(--passage) * 1.12 - 60svh);
+    }
+
+    /* With the keyboard, the text that has the focus is always visible. */
+    .passage-text:has(:focus-visible) {
+      opacity: 1 !important;
+    }
+
+    .passage-about:has(:focus-visible) .passage-line {
+      animation: none;
+      pointer-events: auto;
+    }
+  }
+}
+
+/* After it fades, the text leaves the screen, so the keyboard scrolls back to it. */
+@keyframes text-leaves {
+  2% {
+    opacity: 1;
+    translate: 0;
+  }
+
+  16%,
+  20% {
+    opacity: 0;
+    translate: 0 -1.75rem;
+    pointer-events: none;
+  }
+
+  100% {
+    opacity: 0;
+    translate: 0 min(var(--passage) * -0.8, -100svh);
+    pointer-events: none;
+  }
+}
+
+@keyframes front-blurs {
+  0%,
+  6% {
+    opacity: 0;
+  }
+
+  42%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes front-darkens {
+  0%,
+  6% {
+    opacity: 1;
+  }
+
+  42%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes light-enters {
+  0%,
+  26% {
+    opacity: 0;
+  }
+
+  46%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes front-leaves {
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes side-enters {
+  0%,
+  46% {
+    opacity: 0;
+  }
+
+  58%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes side-clears {
+  0%,
+  58% {
+    opacity: 1;
+  }
+
+  74%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes line-enters {
+  from {
+    opacity: 0;
+    translate: 0 1.75rem;
+  }
+
+  to {
+    pointer-events: auto;
+  }
+}

@@ -1,10 +1,13 @@
 ---
-import { getImage, Image } from "astro:assets";
-import desktopPhoto from "../assets/images/hero/hero-desktop.webp";
-import phonePhoto from "../assets/images/hero/hero-phone.webp";
-import tabletPhoto from "../assets/images/hero/hero-tablet.webp";
+import desktopSoft from "../assets/images/about/about-glow.webp";
+import phoneSoft from "../assets/images/about/phone-front-soft.webp";
+import tabletSoft from "../assets/images/about/tablet-front-soft.webp";
+import desktopSharp from "../assets/images/hero/hero-desktop.webp";
+import phoneSharp from "../assets/images/hero/hero-phone.webp";
+import tabletSharp from "../assets/images/hero/hero-tablet.webp";
 import { getContent, splitTitle, type Locale } from "../i18n/content";
 import Button from "./Button.astro";
+import Portrait from "./Portrait.astro";
 
 interface Props {
   locale: Locale;
@@ -13,48 +16,32 @@ interface Props {
 const { locale } = Astro.props;
 const { hero } = getContent(locale);
 const titleLines = splitTitle(hero.title);
-
-// On desktop the photo follows the height of the screen, so its width does too.
-const desktop = await getImage({
-  src: desktopPhoto,
-  widths: [1120, 1680, 2240, 2880],
-  sizes: "186vh",
-});
-const tablet = await getImage({
-  src: tabletPhoto,
-  widths: [820, 1200, 1486],
-  sizes: "100vw",
-});
 ---
 
-<section class="relative isolate flex min-h-svh flex-col overflow-hidden pt-(--header-height)">
-  <div class="relative flex-1 desktop:static">
-    <div class="portrait absolute inset-0">
-      <div class="photo">
-        <picture>
-          <source
-            media="(width >= 68.75rem)"
-            srcset={desktop.srcSet.attribute}
-            sizes={desktop.attributes.sizes}
-          />
-          <source
-            media="(width >= 43.75rem)"
-            srcset={tablet.srcSet.attribute}
-            sizes={tablet.attributes.sizes}
-          />
-          <Image
-            src={phonePhoto}
-            alt={hero.photoAlt}
-            widths={[480, 800, 1280]}
-            sizes="100vw"
-            priority
-          />
-        </picture>
-      </div>
-    </div>
+<section class="passage-hero relative isolate flex min-h-svh flex-col overflow-clip pt-(--header-height)">
+  <div class="passage-front relative flex-1 desktop:static">
+    <Portrait
+      isFirstScreen
+      alt={hero.photoAlt}
+      sharp={{
+        phone: { src: phoneSharp, widths: [480, 800, 1280], sizes: "100vw" },
+        tablet: { src: tabletSharp, widths: [820, 1200, 1486], sizes: "100vw" },
+        // On desktop the photo follows the height of the screen, so its width does too.
+        desktop: {
+          src: desktopSharp,
+          widths: [1120, 1680, 2240, 2880],
+          sizes: "186vh",
+        },
+      }}
+      soft={{
+        phone: { src: phoneSoft, widths: [195], sizes: "100vw" },
+        tablet: { src: tabletSoft, widths: [273], sizes: "100vw" },
+        desktop: { src: desktopSoft, widths: [960], sizes: "100vw" },
+      }}
+    />
   </div>
 
-  <div class="text relative">
+  <div class="passage-text text relative">
     <div class="mx-auto flex max-w-page flex-col gap-7 px-side pb-6 tablet:gap-11 tablet:pb-16 desktop:flex-row desktop:items-end desktop:justify-between">
       <h1 class="animate-rise font-heading text-hero font-semibold">
         {titleLines.map((line) => (
@@ -100,50 +87,6 @@ const tablet = await getImage({
 </section>
 
 <style>
-  /* The photo is measured from the room above the title, not from the screen. */
-  .portrait {
-    container-type: size;
-  }
-
-  .photo {
-    --width: calc(var(--photo-height) * var(--photo-ratio));
-
-    position: absolute;
-    top: var(--photo-top);
-    left: calc(50% + var(--width) * var(--photo-shift));
-    width: var(--width);
-    height: var(--photo-height);
-    translate: -50%;
-  }
-
-  /* Every side of the photo fades out, so its edges never show. */
-  img {
-    width: 100%;
-    height: 100%;
-    mask:
-      linear-gradient(
-          to right,
-          transparent,
-          #000 var(--photo-side) calc(100% - var(--photo-side)),
-          transparent
-        )
-        intersect,
-      linear-gradient(
-        transparent,
-        #000 14% 70%,
-        rgb(0 0 0 / 0.3) 82%,
-        transparent 90%
-      );
-    animation: photo-in 1.6s var(--ease-out) both;
-  }
-
-  @keyframes photo-in {
-    from {
-      opacity: 0.4;
-      scale: 0.92;
-    }
-  }
-
   /* Darkens the photo behind the title, wherever the title lands on it. */
   .text::before {
     content: "";
