@@ -3,6 +3,7 @@ import type { Locale } from "../i18n/content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import About from "./About.astro";
 import Hero from "./Hero.astro";
+import Ribbons from "./Ribbons.astro";
 
 interface Props {
   locale: Locale;
@@ -16,4 +17,5 @@ const { locale } = Astro.props;
     <Hero locale={locale} />
     <About locale={locale} />
   </div>
+  <Ribbons locale={locale} />
 </BaseLayout>
