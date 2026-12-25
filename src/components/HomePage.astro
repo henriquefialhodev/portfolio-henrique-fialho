@@ -1,41 +1,15 @@
 ---
-import { getContent, splitTitle, type Locale } from "../i18n/content";
+import type { Locale } from "../i18n/content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Button from "./Button.astro";
+import Hero from "./Hero.astro";
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const { hero } = getContent(locale);
-const titleLines = splitTitle(hero.title);
 ---
 
 <BaseLayout locale={locale} page="home" title="Henrique Fialho">
-  <section class="mx-auto flex min-h-svh max-w-page flex-col justify-end gap-7 px-side pt-(--header-height) pb-6 tablet:gap-11 tablet:pb-16 desktop:flex-row desktop:items-end desktop:justify-between">
-    <h1 class="animate-rise font-heading text-hero font-semibold">
-      {titleLines.map((line) => (
-        <>
-          <span class="block whitespace-nowrap">
-            {line.map((part) =>
-              part.isAccent ? (
-                <em class="font-accent text-[1.08em] leading-[0] font-normal tracking-[-0.01em] text-blue-light">
-                  {part.text}
-                </em>
-              ) : (
-                part.text
-              ),
-            )}
-          </span>{" "}
-        </>
-      ))}
-    </h1>
-    <div class="flex animate-rise flex-col gap-2.5 [animation-delay:0.3s] tablet:flex-row tablet:gap-3 desktop:shrink-0">
-      <Button href="#start">{hero.primary}</Button>
-      <Button href="#work" variant="glass">
-        {hero.secondary}
-      </Button>
-    </div>
-  </section>
+  <Hero locale={locale} />
 </BaseLayout>
