@@ -1,0 +1,53 @@
+---
+import { getContent, type Locale } from "../i18n/content";
+import { PAGE_PATHS, type PageId } from "../i18n/pages";
+import LanguageSwitch from "./LanguageSwitch.astro";
+import MenuIcon from "./MenuIcon.astro";
+
+interface Props {
+  locale: Locale;
+  page: PageId;
+}
+
+const { locale, page } = Astro.props;
+const { header } = getContent(locale);
+---
+
+<header class="absolute inset-x-0 top-0 z-10">
+  <div class="mx-auto flex max-w-page items-center justify-between gap-2 px-side py-4 tablet:py-7">
+    <a
+      href={PAGE_PATHS.home[locale]}
+      class="flex min-h-11 flex-col justify-center gap-0.5 font-mono text-name whitespace-nowrap uppercase tablet:flex-row tablet:items-center tablet:gap-2.5"
+    >
+      <span class="font-semibold">{header.name}</span>
+      <span
+        class="font-medium text-blue-light"
+        aria-hidden="true"
+        data-typed-line={JSON.stringify(header.typed)}
+      >
+        <span data-typed-text>{header.typed[0]}</span>
+        <span class="animate-blink text-white">_</span>
+      </span>
+    </a>
+
+    <div class="flex items-center tablet:gap-6 desktop:gap-7">
+      <LanguageSwitch locale={locale} page={page} class="hidden tablet:flex" />
+      <button
+        type="button"
+        commandfor="menu"
+        command="show-modal"
+        aria-haspopup="dialog"
+        aria-label={header.openMenu}
+        class="flex cursor-pointer items-center gap-2.5 rounded-pill font-heading text-menu-button font-semibold tablet:gap-3.5"
+        data-menu-open
+      >
+        {header.menu}
+        <MenuIcon />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  import "../scripts/typed-line";
+</script>

@@ -1,14 +1,19 @@
 ---
 import { Font } from "astro:assets";
-import { HTML_LANG, type Locale } from "../i18n/content";
+import Header from "../components/Header.astro";
+import Menu from "../components/Menu.astro";
+import { getContent, HTML_LANG, type Locale } from "../i18n/content";
+import type { PageId } from "../i18n/pages";
 import "../styles/global.css";
 
 interface Props {
   locale: Locale;
+  page: PageId;
   title: string;
 }
 
-const { locale, title } = Astro.props;
+const { locale, page, title } = Astro.props;
+const { header } = getContent(locale);
 ---
 
 <!doctype html>
@@ -26,7 +31,17 @@ const { locale, title } = Astro.props;
     <Font cssVariable="--font-geist-mono" />
   </head>
   <body>
-    <slot />
+    <a
+      href="#content"
+      class="absolute top-4 left-side z-20 rounded-pill bg-white px-6 py-3 text-button font-semibold text-black not-focus:sr-only"
+    >
+      {header.skip}
+    </a>
+    <Header locale={locale} page={page} />
+    <Menu locale={locale} page={page} />
+    <main id="content">
+      <slot />
+    </main>
     <script>
       import "../scripts/reveal";
     </script>

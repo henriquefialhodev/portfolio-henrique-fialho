@@ -40,6 +40,7 @@ npm run dev
 | `src/layouts/`        | The part every page shares, with the head and the fonts |
 | `src/components/`     | The parts of the pages                                  |
 | `src/i18n/`           | Reads the texts of each language                        |
+| `src/data/`           | Email and social links                                  |
 | `src/scripts/`        | Small scripts that run in the browser                   |
 | `src/styles/`         | Tokens, base styles and the entrance of the content     |
 | `src/assets/`         | Icons and images that go through the build              |

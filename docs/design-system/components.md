@@ -21,6 +21,10 @@ The main and the glass buttons are in `src/components/Button.astro`.
 - After the name, the four services are typed one after the other in `blue-light`: type fast, hold about 2 seconds, delete faster.
 - On an inner page the name of that page is written there and nothing is typed.
 - The typed words are hidden from screen readers. The name links to the home page.
+- It floats over the top of the page. The first section leaves room for it with `--header-height`.
+- The first stop of the keyboard is a link that skips the header. It is visible only with the focus.
+
+The header is in `src/components/Header.astro`, the languages in `LanguageSwitch.astro` and the typing in `src/scripts/typed-line.ts`.
 
 ## Menu button and open menu (`menu`)
 
@@ -28,6 +32,10 @@ The main and the glass buttons are in `src/components/Button.astro`.
 - The menu opens as a circle that grows from the button, then the links rise one by one. It closes back into the button in 0.8s.
 - Desktop: a picture on the left changes with the link under the pointer or with the focus. The pictures are not downloaded on phone or tablet.
 - It is a modal dialog: focus stays inside, Escape closes it, focus returns to the button, the page behind does not scroll.
+- On low laptop screens the links get smaller, so the menu fits without scrolling.
+- It opens without JavaScript in browsers that support `command` and `commandfor`. The script covers the others and waits for the closing movement.
+
+The menu is in `src/components/Menu.astro`, the icon in `MenuIcon.astro` and the behaviour in `src/scripts/menu.ts`. The email and the social links come from `src/data/contacts.ts`.
 
 ## Portrait and About me (`hero`, `about-me`, screens `hero-to-about-1` to `5`)
 
@@ -99,7 +107,7 @@ The main and the glass buttons are in `src/components/Button.astro`.
 ## Entrance of the content (`scripts/reveal.js`)
 
 - The content of every section comes in each time the section is reached, going down or up.
-- The attributes are explained at the top of the script. A watched group must have a height of its own, or it disappears while it is still on the screen.
+- `data-scene` marks the group, `data-move` the movement and `--n` the place in the order. A watched group must have a height of its own, or it disappears while it is still on the screen.
 - Without JavaScript everything is visible.
 - In the site it is `src/scripts/reveal.ts`, with its styles in `src/styles/reveal.css`.
 
