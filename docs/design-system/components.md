@@ -7,7 +7,7 @@ The names in brackets are the design files each part was built from. They are ke
 | Button | Look | Behaviour |
 |---|---|---|
 | Main | Blue pill, 60px high (56px on phone, full width), white circle with an arrow at the end | Leads to Start your project |
-| Glass | Neutral glass pill over the photo: blur, light tint, thin white outline, brighter at the top | Slightly lighter on hover |
+| Glass | Neutral glass pill over the photo: blur, darker than what is behind, thin white outline, brighter at the top | Slightly lighter on hover |
 | Round | Blue gradient circle, 52 to 56px, white icon | Menu, services, arrows, close |
 | Text link | White text with a thin `blue-light` line under it | The line redraws on hover |
 
@@ -36,6 +36,16 @@ The header is in `src/components/Header.astro`, the languages in `LanguageSwitch
 - It opens without JavaScript in browsers that support `command` and `commandfor`. The script covers the others and waits for the closing movement.
 
 The menu is in `src/components/Menu.astro`, the icon in `MenuIcon.astro` and the behaviour in `src/scripts/menu.ts`. The email and the social links come from `src/data/contacts.ts`.
+
+## Hero (`hero`)
+
+- The photo is different on phone, tablet and desktop, because the framing changes and not only the size. The browser downloads only one.
+- On phone and tablet the photo takes the room between the header and the title. On a low screen it gets smaller, so the title never covers the face. With no room left, as on a phone on its side, it is not shown.
+- On desktop the photo follows the height of the screen. On low laptop screens the buttons go down, away from the face.
+- The four sides of the photo fade out into the background. The blue light is part of the photo.
+- The four services are listed at the bottom on desktop only.
+
+The hero is in `src/components/Hero.astro`. The measures of the photo are the `--photo-*` variables in `src/styles/tokens.css`.
 
 ## Portrait and About me (`hero`, `about-me`, screens `hero-to-about-1` to `5`)
 
