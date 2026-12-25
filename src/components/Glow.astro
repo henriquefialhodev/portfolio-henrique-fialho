@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** How strong the light is in the middle, from 0 to 1. */
+  strength: number;
+}
+
+const { strength, class: className, ...attributes } = Astro.props;
+
+// The light falls in a soft curve. With only two stops, the edge would be visible.
+const CURVE = [
+  { place: 0, share: 1 },
+  { place: 18, share: 0.86 },
+  { place: 36, share: 0.6 },
+  { place: 54, share: 0.33 },
+  { place: 70, share: 0.15 },
+  { place: 85, share: 0.045 },
+  { place: 100, share: 0 },
+];
+
+const stops = CURVE.map(({ place, share }) => {
+  const amount = (strength * share * 100).toFixed(2);
+  return `color-mix(in srgb, var(--color-blue) ${amount}%, transparent) ${place}%`;
+});
+---
+
+<div
+  class:list={["glow pointer-events-none absolute", className]}
+  style={`--light: radial-gradient(closest-side, ${stops.join(", ")})`}
+  aria-hidden="true"
+  {...attributes}
+></div>
+
+<style>
+  /* The grain breaks the bands that a soft light shows on black. The mask hides where it ends. */
+  .glow {
+    background: url("../assets/images/grain.png"), var(--light);
+    mask: radial-gradient(closest-side, #000 60%, transparent);
+  }
+</style>

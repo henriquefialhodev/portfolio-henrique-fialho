@@ -1,0 +1,171 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import ecommerceStoreEn from "../assets/images/ribbons/ecommerce-store-en.webp";
+import ecommerceStorePt from "../assets/images/ribbons/ecommerce-store-pt.webp";
+import landingPagesEn from "../assets/images/ribbons/landing-pages-en.webp";
+import landingPagesPt from "../assets/images/ribbons/landing-pages-pt.webp";
+import webDesign from "../assets/images/ribbons/web-design.webp";
+import webDevelopmentEn from "../assets/images/ribbons/web-development-en.webp";
+import webDevelopmentPt from "../assets/images/ribbons/web-development-pt.webp";
+import { getContent, type Locale } from "../i18n/content";
+import Glow from "./Glow.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+// One copy leaves while the others still fill a screen of 3840px.
+const FRONT_COPIES = 3;
+const BACK_COPIES = 5;
+
+// In the order of the services in the texts.
+const pictures: Record<Locale, ImageMetadata[]> = {
+  en: [webDesign, webDevelopmentEn, landingPagesEn, ecommerceStoreEn],
+  pt: [webDesign, webDevelopmentPt, landingPagesPt, ecommerceStorePt],
+};
+
+const { locale } = Astro.props;
+const { ribbons } = getContent(locale);
+
+const services = ribbons.front.map((name, index) => {
+  const lastSpace = name.lastIndexOf(" ");
+  return {
+    start: name.slice(0, lastSpace),
+    accent: name.slice(lastSpace + 1),
+    picture: pictures[locale][index],
+  };
+});
+---
+
+<div
+  class="ribbons pointer-events-none relative z-1 h-44 overflow-x-clip"
+  aria-hidden="true"
+  data-ribbons
+>
+  <Glow
+    strength={0.34}
+    class="inset-x-[-20%] -top-9.5 h-74 tablet:-top-18 tablet:h-84 desktop:-top-26.5 desktop:h-99"
+  />
+
+  <div class="ribbon top-23.5 h-11.5 rotate-8 bg-white text-black tablet:top-19 tablet:h-13.5 tablet:rotate-[6.4deg] desktop:top-17.5 desktop:h-15 desktop:rotate-[5.4deg]">
+    <div
+      class="track track-back"
+      style={`--copies: ${BACK_COPIES}`}
+      data-ribbon-track
+    >
+      {Array.from({ length: BACK_COPIES }, () => (
+        <div class="flex items-center font-heading text-ribbon-small font-semibold">
+          {ribbons.back.map((quality) => (
+            <>
+              <span>{quality}</span>
+              <span class="dot mx-4.5 size-3 rounded-pill tablet:mx-7 tablet:size-4" />
+            </>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="ribbon ribbon-front top-18 h-19 -rotate-6 tablet:top-12 tablet:h-23 tablet:rotate-[-4.4deg] desktop:top-8 desktop:h-26 desktop:rotate-[-3.4deg]">
+    <div class="track" style={`--copies: ${FRONT_COPIES}`} data-ribbon-track>
+      {Array.from({ length: FRONT_COPIES }, () => (
+        <div class="flex items-center font-heading text-ribbon font-semibold">
+          {services.map((service) => (
+            <>
+              <span>
+                {service.start}{" "}
+                <em class="font-accent text-[1.08em] leading-none font-normal tracking-[-0.01em]">
+                  {service.accent}
+                </em>
+              </span>
+              <Image
+                class="mx-5 h-12 w-21.5 rounded-pill object-cover ring-2 ring-white tablet:mx-7 tablet:h-15 tablet:w-27 desktop:mx-8.5 desktop:h-17 desktop:w-30.5"
+                src={service.picture}
+                width={122}
+                densities={[1, 2, 3]}
+                loading="eager"
+                fetchpriority="low"
+                alt=""
+              />
+            </>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../scripts/ribbons";
+</script>
+
+<style>
+  /* Longer than the screen, so the turned ends never show. */
+  .ribbon {
+    position: absolute;
+    inset-inline: -2.5rem;
+    display: flex;
+    align-items: center;
+    overflow: clip;
+    white-space: nowrap;
+    pointer-events: auto;
+  }
+
+  .ribbon-front {
+    background: linear-gradient(
+      90deg,
+      var(--color-blue-mid),
+      var(--color-blue) 34%,
+      color-mix(in srgb, var(--color-blue), var(--color-blue-bright)) 66%,
+      var(--color-blue)
+    );
+    box-shadow: 0 0 22px 2px rgb(0 0 0 / 0.42);
+  }
+
+  .ribbon-front::after {
+    content: "";
+    position: absolute;
+    inset: 7px 0;
+    border-block: 1px solid rgb(255 255 255 / 0.45);
+    pointer-events: none;
+  }
+
+  .dot {
+    background: linear-gradient(
+      120deg,
+      var(--color-blue) 10%,
+      var(--color-blue-light) 95%
+    );
+  }
+
+  /* The place where the ribbon stands still with less motion. */
+  .track {
+    display: flex;
+    flex: none;
+    translate: -11.25rem;
+    animation: ribbon-run 60s linear infinite;
+  }
+
+  .track-back {
+    animation-duration: 40s;
+    animation-direction: reverse;
+  }
+
+  @media (hover: hover) {
+    .ribbons:hover .track {
+      animation-play-state: paused;
+    }
+  }
+
+  /* One whole copy, so the end of a loop looks the same as its start. */
+  @keyframes ribbon-run {
+    from {
+      translate: 0;
+    }
+
+    to {
+      translate: calc(-100% / var(--copies));
+    }
+  }
+</style>

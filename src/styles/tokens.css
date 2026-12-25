@@ -7,6 +7,8 @@
   --hero-size: clamp(1.75rem, calc((100vw - 2.5rem) / 8.3), 4.5rem);
   --section-size: clamp(3.25rem, 15.4vw, 3.75rem);
   --hello-size: 1.625rem;
+  --ribbon-size: 2.25rem;
+  --ribbon-small-size: 1.25rem;
   --lead-size: 1.125rem;
   --body-size: 1.0625rem;
   --button-size: 1rem;
@@ -52,6 +54,8 @@
     --hero-size: clamp(4.5rem, calc((100vw - 5rem) / 8.6), 5.375rem);
     --section-size: 7rem;
     --hello-size: 2.125rem;
+    --ribbon-size: 2.875rem;
+    --ribbon-small-size: 1.5625rem;
     --lead-size: 1.25rem;
     --body-size: 1.125rem;
     --button-size: 1.0625rem;
@@ -86,6 +90,8 @@
     --photo-shift: 0.171;
     --photo-side: 26%;
     --hello-size: 2.375rem;
+    --ribbon-size: 3.25rem;
+    --ribbon-small-size: 1.75rem;
     --profile-height: min(56.25cqw, 90cqh);
     --profile-top: 0px;
     --passage: 87.5rem;
@@ -157,6 +163,12 @@
   --text-hello: var(--hello-size);
   --text-hello--line-height: 1.15;
   --text-hello--letter-spacing: -0.03em;
+  --text-ribbon: var(--ribbon-size);
+  --text-ribbon--line-height: 1;
+  --text-ribbon--letter-spacing: -0.035em;
+  --text-ribbon-small: var(--ribbon-small-size);
+  --text-ribbon-small--line-height: 1;
+  --text-ribbon-small--letter-spacing: -0.025em;
   --text-lead: var(--lead-size);
   --text-lead--line-height: 1.55;
   --text-body: var(--body-size);
