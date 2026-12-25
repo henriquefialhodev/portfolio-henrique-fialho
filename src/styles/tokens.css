@@ -1,0 +1,88 @@
+:root {
+  --page-margin: 1.25rem;
+  --hero-size: clamp(1.75rem, calc((100vw - 2.5rem) / 8.3), 4.5rem);
+  --lead-size: 1.125rem;
+  --body-size: 1.0625rem;
+  --button-size: 1rem;
+  --label-size: 0.875rem;
+
+  @variant tablet {
+    --page-margin: 2.5rem;
+    --hero-size: clamp(4.5rem, calc((100vw - 5rem) / 8.6), 5.375rem);
+    --lead-size: 1.25rem;
+    --body-size: 1.125rem;
+    --button-size: 1.0625rem;
+    --label-size: 0.9375rem;
+  }
+
+  @variant desktop {
+    --page-margin: 4rem;
+    /* Smaller at 1100px, so the title and the buttons fit side by side. */
+    --hero-size: clamp(3.5rem, 5vw, 4.5rem);
+  }
+}
+
+@theme {
+  --color-*: initial;
+  --color-black: #0a0a0a;
+  --color-surface: #141619;
+  --color-line: #262a31;
+  --color-line-strong: #5b6470;
+  --color-muted: #949daa;
+  --color-soft: #e2e5e9;
+  --color-white: #fafafa;
+  --color-blue: #155eef;
+  --color-blue-light: #5b9dff;
+  --color-blue-deep: #0a3ba8;
+  --color-blue-mid: #0c46be;
+  --color-blue-bright: #3b82f7;
+
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 43.75rem;
+  --breakpoint-desktop: 68.75rem;
+
+  --radius-*: initial;
+  --radius-pill: 999px;
+  --radius-drawing: 1rem;
+  --radius-card: 1.75rem;
+  --radius-card-phone: 1.25rem;
+  --radius-block: 2.5rem;
+  --radius-block-phone: 1.75rem;
+
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.16, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --animate-*: initial;
+  --animate-rise: rise 1s var(--ease-out) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-host-grotesk);
+  --font-accent: var(--font-dm-serif-display);
+  --font-mono: var(--font-geist-mono);
+
+  --text-*: initial;
+  --text-hero: var(--hero-size);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.035em;
+  --text-lead: var(--lead-size);
+  --text-lead--line-height: 1.55;
+  --text-body: var(--body-size);
+  --text-body--line-height: 1.55;
+  --text-button: var(--button-size);
+  --text-button--line-height: 1.4;
+  --text-label: var(--label-size);
+  --text-label--line-height: 1.4;
+
+  --spacing-side: var(--page-margin);
+  --container-page: calc(82rem + 2 * var(--page-margin));
+}

@@ -1,0 +1,32 @@
+[data-on-stage] [data-move="word"] {
+  display: inline-block;
+}
+
+/* Only on screens, so a printed page never has hidden content. */
+@media screen {
+  [data-on-stage="no"] [data-move="word"] {
+    translate: 0 1.6em;
+    clip-path: inset(-1em -0.3em 0.9em -0.3em);
+  }
+
+  [data-on-stage="no"] [data-move="up"] {
+    translate: 0 calc(var(--way, 1) * 44px);
+    opacity: 0;
+  }
+}
+
+[data-on-stage="no"] [data-move] {
+  transition: none;
+}
+
+[data-on-stage="yes"] [data-move] {
+  transition:
+    translate 1s var(--ease-out),
+    opacity 0.7s ease-out,
+    clip-path 1s var(--ease-out);
+  transition-delay: calc(var(--n, 0) * 85ms);
+}
+
+[data-on-stage="yes"] [data-move="word"] {
+  clip-path: inset(-1em -0.3em -0.7em -0.3em);
+}
