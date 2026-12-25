@@ -1,0 +1,90 @@
+# Components
+
+The exact values of each one are in `design/reference/`. The names in brackets are the files to open.
+
+## Buttons
+
+| Button | Look | Behaviour |
+|---|---|---|
+| Main | Blue pill, 60px high (56px on phone, full width), white circle with an arrow at the end | Leads to Start your project |
+| Glass | Neutral glass pill over the photo: blur, light tint, thin white outline, brighter at the top | Slightly lighter on hover |
+| Round | Blue gradient circle, 52 to 56px, white icon | Menu, services, arrows, close |
+| Text link | White text with a thin `blue-light` line under it | The line redraws on hover |
+
+Every target is at least 44px high. The focus is a 2px `blue-light` outline, 6px away.
+
+## Header (`hero`)
+
+- Name on the left, language and menu on the right. On phone the language is inside the open menu.
+- After the name, the four services are typed one after the other in `blue-light`: type fast, hold about 2 seconds, delete faster.
+- On an inner page the name of that page is written there and nothing is typed.
+- The typed words are hidden from screen readers. The name links to the home page.
+
+## Menu button and open menu (`menu`)
+
+- Three lines of different lengths become an X while a white ring draws around the circle. Closing plays the same movement backwards.
+- The menu opens as a circle that grows from the button, then the links rise one by one. It closes back into the button in 0.8s.
+- Desktop: a picture on the left changes with the link under the pointer or with the focus. The pictures are not downloaded on phone or tablet.
+- It is a modal dialog: focus stays inside, Escape closes it, focus returns to the button, the page behind does not scroll.
+
+## Portrait and About me (`hero`, `about-me`, screens `hero-to-about-1` to `5`)
+
+- The hero stays in place while the page scrolls 1400px (desktop), 960px (tablet) or 780px (phone). The portrait goes dark and out of focus and comes back in profile. The hero text leaves and the About text enters.
+- Desktop: WebGL, in `scripts/portrait-scroll.js`. The portrait also turns a few degrees towards the pointer, before the scroll starts. The eyes never move on their own.
+- Phone and tablet: no WebGL. Three layers over the photo change opacity with the scroll: `front-soft` from .06 to .42, `side-soft` from .46 to .58, `side` from .58 to .74 of the way.
+- The photo is in the HTML and shows first. The WebGL files load after it and only on desktop.
+
+## Ribbons (`ribbons`)
+
+- Two crossed ribbons that never stop at the edges: the blue one with the services and small pictures, the white one with five qualities.
+- 34px per second. The scroll pushes them a little faster, up to 220px per second more. They stop under the pointer.
+- They are decoration and hidden from screen readers.
+
+## Service list (`what-i-do`, `scripts/services.js`)
+
+- Desktop: one picture travels to the service under the pointer, with the focus or closest to the middle of the screen. The others go grey.
+- Phone and tablet: each service has its own drawing. It plays when it comes on the screen.
+- The whole row is one link to the page of the service.
+
+## Project card and live preview (`my-work`, `live-preview`)
+
+- Desktop: picture on the left, text on the right. Phone and tablet: picture on top.
+- One card fills the row. With more projects the row slides, and the arrows and the count appear. The next projects are added in the data only.
+- **Open live preview** makes the picture grow until it fills the screen, with the real site running inside. A bar on top has the name, the two sizes (desktop only) and the close button.
+- The project runs in an `iframe` with a title. It loads only when the preview opens. If it is not available, the button is not shown.
+
+## How I work (`how-i-work`, `scripts/how-i-work.js`)
+
+- Desktop and tablet: the section stays in place for four steps, 560px of scroll each. The ball comes out of the shadow, the number rolls, the text changes, four lines fill up. The lines are buttons.
+- Phone: a list, each step with its own ball.
+
+## Form (`start-your-project`, screens `-error`, `-step-2`, `-step-3`, `-sent`, `scripts/start-form.js`)
+
+- Three steps. The visitor can go back without losing anything. Each step is checked before the next, the error is written next to the field and the focus goes there.
+- Required: at least one need, the text about the business, the name and the email. The phone is required only to be answered by WhatsApp.
+- Coming from the page of a service, that service is already chosen.
+- Without JavaScript the three steps show one below the other and the form still works.
+
+## Footer (`footer`)
+
+- Links, contacts and networks, then the name over the top of a very large blue ball. The ball and the name rise when the footer comes in.
+- The phone number is not written here.
+
+## Back to top
+
+- Round button with a ring that follows how far the page is. On phone it shows only on the way up and at the end, so it does not cover the text.
+
+## Pointer (`scripts/cursor.js`)
+
+- A small wireframe sphere follows the mouse, next to the normal arrow. It opens into a ring around round buttons, leaves over text links and becomes a blue disc with an arrow over the projects and the services.
+- Only with a mouse. Never over the form fields or inside the live preview.
+
+## Entrance of the content (`scripts/reveal.js`)
+
+- The content of every section comes in each time the section is reached, going down or up.
+- The attributes are explained at the top of the script. A watched group must have a height of its own, or it disappears while it is still on the screen.
+- Without JavaScript everything is visible.
+
+## Reduced motion
+
+When the visitor asks for less motion, nothing moves on its own or with the scroll. The hero and About me are two still states, the ribbons stand still, the pointer is the normal one.

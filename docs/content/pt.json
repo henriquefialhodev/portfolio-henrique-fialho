@@ -1,0 +1,515 @@
+{
+  "header": {
+    "name": "Henrique Fialho:",
+    "typed": [
+      "Web Design",
+      "Desenvolvimento Web",
+      "Landing Pages",
+      "Lojas Online"
+    ],
+    "menu": "Menu",
+    "close": "Fechar",
+    "openMenu": "Abrir menu"
+  },
+  "menu": {
+    "discover": "Descobrir",
+    "links": {
+      "about": "Sobre",
+      "services": "O que faço",
+      "work": "Portfólio",
+      "how": "Como trabalho",
+      "contact": "Contacto"
+    },
+    "contact": "Contacto",
+    "social": "Redes",
+    "cta": "Iniciar um projeto"
+  },
+  "hero": {
+    "title": "Transformo ideias / em *experiências* / digitais.",
+    "primary": "Iniciar um projeto",
+    "secondary": "Veja o meu trabalho",
+    "services": [
+      "Web Design",
+      "Desenvolvimento Web",
+      "Landing Pages",
+      "Lojas Online"
+    ],
+    "photoAlt": "Henrique Fialho, de t-shirt preta e braços cruzados, à frente de um círculo de luz azul"
+  },
+  "about": {
+    "label": "Web Design e Desenvolvimento",
+    "title": "Sobre",
+    "accent": "mim.",
+    "hello": "Olá, sou o Henrique Fialho.",
+    "text": "Sou de Alcobaça e trabalho com negócios de qualquer lado. Quem fala consigo na reunião é quem desenha e desenvolve o seu site, sem intermediários.",
+    "link": "Ver portfólio",
+    "photoAlt": "Henrique Fialho de perfil, em silhueta, com luz azul atrás"
+  },
+  "ribbons": {
+    "front": [
+      "Web Design",
+      "Desenvolvimento Web",
+      "Landing Pages",
+      "Lojas Online"
+    ],
+    "back": [
+      "Primeiro o telemóvel",
+      "Acessível",
+      "SEO técnico",
+      "Código à medida",
+      "Desenhado de raiz"
+    ]
+  },
+  "services": {
+    "title": "O que eu",
+    "accent": "faço.",
+    "items": [
+      {
+        "slug": "web-design",
+        "name": "Web Design",
+        "text": "O aspeto do site, desenhado de raiz para o seu negócio.",
+        "tags": [
+          "Estrutura das páginas",
+          "Cores e letra",
+          "Telemóvel e computador"
+        ]
+      },
+      {
+        "slug": "desenvolvimento-web",
+        "name": "Desenvolvimento Web",
+        "text": "O desenho passa a site: rápido, acessível e preparado para o Google.",
+        "tags": [
+          "Código à medida",
+          "Acessibilidade",
+          "SEO técnico",
+          "Manutenção"
+        ]
+      },
+      {
+        "slug": "landing-pages",
+        "name": "Landing Pages",
+        "text": "Uma só página, com um só objetivo: levar quem a visita a contactar.",
+        "tags": [
+          "Mensagem clara",
+          "Contacto direto",
+          "Campanhas"
+        ]
+      },
+      {
+        "slug": "lojas-online",
+        "name": "Lojas Online",
+        "text": "Os seus produtos à venda a qualquer hora, fáceis de comprar no telemóvel.",
+        "tags": [
+          "Catálogo",
+          "Carrinho e pagamento",
+          "Encomendas"
+        ]
+      }
+    ]
+  },
+  "work": {
+    "title": "O meu",
+    "accent": "trabalho.",
+    "open": "Abrir o site ao vivo",
+    "preview": {
+      "computer": "Computador",
+      "phone": "Telemóvel",
+      "close": "Fechar"
+    },
+    "items": [
+      {
+        "id": "pucara",
+        "name": "Púcara e Brasa",
+        "kind": "Projeto conceito",
+        "text": "Um restaurante que inventei em Alcobaça, para mostrar como apresentaria um a sério. Os pratos vêm primeiro e, no telemóvel, o botão de reservar está sempre à vista.",
+        "tags": [
+          "Web Design",
+          "Restaurante",
+          "Telemóvel e computador"
+        ],
+        "alt": "Púcara e Brasa no computador e no telemóvel"
+      }
+    ]
+  },
+  "how": {
+    "title": "Como",
+    "accent": "trabalho.",
+    "count": "Passo # de 4",
+    "get": "Recebe: #",
+    "steps": [
+      {
+        "name": "Ouvir",
+        "text": "Tudo começa com uma conversa. Fala-me do negócio, dos seus clientes e do que o site tem de fazer.",
+        "get": "um plano claro"
+      },
+      {
+        "name": "Desenhar",
+        "text": "Desenho todas as páginas, a começar pelo telemóvel. Vê o site inteiro e pede alterações antes de eu escrever código.",
+        "get": "o design completo"
+      },
+      {
+        "name": "Desenvolver",
+        "text": "O design passa a site, feito à medida do negócio. Rápido, fácil de usar por toda a gente e preparado para o Google.",
+        "get": "um site para todos os ecrãs"
+      },
+      {
+        "name": "Lançar",
+        "text": "Verifico tudo, ajudo com o domínio e o alojamento e ponho o site online. Depois disso, continuo por cá.",
+        "get": "o seu site online"
+      }
+    ]
+  },
+  "start": {
+    "title": "Inicie o seu",
+    "accent": "projeto.",
+    "lead": "Três perguntas curtas, sem compromisso. Quanto mais me contar, melhor lhe respondo.",
+    "count": "Passo # de 3",
+    "direct": "Prefere escrever diretamente?",
+    "need": {
+      "title": "De que precisa?",
+      "hint": "Escolha uma ou mais opções.",
+      "options": [
+        "Um site novo",
+        "Refazer o meu site",
+        "Uma landing page",
+        "Uma loja online",
+        "Ainda não sei"
+      ]
+    },
+    "business": {
+      "title": "Fale-me do seu negócio.",
+      "about": "O que faz e em que deve o site ajudar?",
+      "aboutHint": "Uma pastelaria no centro. Quero que encomendem bolos pelo site.",
+      "name": "Nome do negócio",
+      "link": "Site ou Instagram",
+      "optional": "opcional"
+    },
+    "person": {
+      "title": "Como posso falar consigo?",
+      "name": "Nome",
+      "email": "Email",
+      "phone": "Telemóvel",
+      "reply": "Responder por",
+      "promise": "Só uso estes dados para lhe responder.",
+      "privacy": "Privacidade"
+    },
+    "buttons": {
+      "next": "Seguinte",
+      "back": "Voltar",
+      "send": "Enviar",
+      "again": "Enviar outra mensagem"
+    },
+    "messages": {
+      "count": "Passo # de 3",
+      "sent": "Enviado",
+      "need": "Escolha pelo menos uma, mesmo que não tenha a certeza.",
+      "about": "Escreva uma ou duas frases sobre o negócio.",
+      "name": "Escreva o seu nome.",
+      "email": "Escreva o seu email.",
+      "wrong": "Verifique o email, parece incompleto.",
+      "phone": "Preciso do seu número para responder por WhatsApp.",
+      "byEmail": "Vou ler e respondo por email.",
+      "byWhatsapp": "Vou ler e respondo por WhatsApp."
+    },
+    "thanks": "Obrigado, #."
+  },
+  "footer": {
+    "line": "Web design e desenvolvimento, de Alcobaça para negócios de qualquer lado.",
+    "pages": "Páginas",
+    "talk": "Fale comigo",
+    "follow": "Redes",
+    "privacy": "Privacidade",
+    "top": "Voltar ao topo"
+  },
+  "servicePages": {
+    "back": "O que faço",
+    "steps": "Passo a passo.",
+    "get": "Recebe: #",
+    "work": "Como fica no ecrã.",
+    "workName": "Púcara e Brasa",
+    "workNote": "Projeto conceito, um restaurante em Alcobaça",
+    "faq": "É bom saber.",
+    "next": "Serviço seguinte",
+    "cta": "Iniciar um projeto",
+    "items": [
+      {
+        "slug": "web-design",
+        "title": "Web",
+        "accent": "Design.",
+        "lead": "O seu site, desenhado de raiz para o seu negócio. Vê exatamente como vai ficar antes de eu escrever código.",
+        "steps": [
+          {
+            "name": "Conhecer o negócio",
+            "text": "Falamos do negócio, dos seus clientes e do que o site tem de fazer.",
+            "get": "Um plano claro"
+          },
+          {
+            "name": "Estrutura",
+            "text": "Decido que páginas existem e o que vai em cada uma, antes de pensar no aspeto.",
+            "get": "O mapa de todas as páginas"
+          },
+          {
+            "name": "Sistema de design",
+            "text": "Cores, letra, espaços e botões ficam definidos uma vez, para o site todo.",
+            "get": "Regras que mantêm as páginas coerentes"
+          },
+          {
+            "name": "As páginas",
+            "text": "Cada página é desenhada primeiro para o telemóvel e depois para ecrãs maiores.",
+            "get": "O design completo, pronto a desenvolver"
+          }
+        ],
+        "faq": [
+          {
+            "q": "O que preciso de ter pronto?",
+            "a": "O que o negócio faz, para quem é e o que quer que o site faça. Escrevo os textos a partir do que me contar."
+          },
+          {
+            "q": "Posso pedir alterações?",
+            "a": "Sim. Vê o design antes de haver código, e essa é a melhor altura para mudar coisas."
+          },
+          {
+            "q": "Faz logótipos?",
+            "a": "Não. Se já tiver um, o site é desenhado à volta dele."
+          }
+        ],
+        "showsWork": true
+      },
+      {
+        "slug": "desenvolvimento-web",
+        "title": "Desenvolvimento",
+        "accent": "Web.",
+        "lead": "Transformo o design num site que abre depressa, funciona para toda a gente e está preparado para o Google.",
+        "steps": [
+          {
+            "name": "Base",
+            "text": "O design passa a código escrito para o seu site, sem modelos já feitos.",
+            "get": "Uma base limpa, fácil de manter"
+          },
+          {
+            "name": "Todos os ecrãs",
+            "text": "Cada página é feita primeiro para o telemóvel e verificada em tablet e computador.",
+            "get": "Um site que funciona em todo o lado"
+          },
+          {
+            "name": "Verificações",
+            "text": "Acessibilidade, velocidade e Google, tudo verificado antes de alguém ver o site.",
+            "get": "Nenhuma surpresa no dia do lançamento"
+          },
+          {
+            "name": "Lançamento",
+            "text": "Domínio, alojamento e publicação, com a minha ajuda do princípio ao fim.",
+            "get": "O seu site online"
+          }
+        ],
+        "faq": [
+          {
+            "q": "Tenho de tratar do domínio e do alojamento?",
+            "a": "Ajudo com os dois, para não ter de resolver isso por sua conta."
+          },
+          {
+            "q": "O que acontece depois do lançamento?",
+            "a": "O trabalho não acaba aí. Cuido do site e faço alterações quando precisar."
+          },
+          {
+            "q": "Vou aparecer no Google?",
+            "a": "O site é feito para o Google o conseguir ler e perceber. Ninguém pode prometer uma posição."
+          }
+        ],
+        "showsWork": false
+      },
+      {
+        "slug": "landing-pages",
+        "title": "Landing",
+        "accent": "Pages.",
+        "lead": "Uma página, uma mensagem, um próximo passo. Feita para uma campanha, um lançamento ou um só serviço.",
+        "steps": [
+          {
+            "name": "Um objetivo",
+            "text": "Escolhemos a única coisa que quem visita deve fazer: ligar, marcar, comprar ou escrever.",
+            "get": "Um objetivo para a página inteira"
+          },
+          {
+            "name": "A mensagem",
+            "text": "Escrevo a página a partir do que me contar, pela ordem em que as pessoas precisam de ler.",
+            "get": "Textos prontos a publicar"
+          },
+          {
+            "name": "A página",
+            "text": "Desenhada e desenvolvida para o próximo passo estar sempre à vista.",
+            "get": "Uma página rápida de ler no telemóvel"
+          },
+          {
+            "name": "Ir para o ar",
+            "text": "A página fica online, pronta para os seus anúncios, publicações ou um código QR.",
+            "get": "Um link pronto a partilhar"
+          }
+        ],
+        "faq": [
+          {
+            "q": "Qual é a diferença para um site?",
+            "a": "Um site apresenta o negócio todo. Uma landing page fala de uma só coisa e pede uma só ação."
+          },
+          {
+            "q": "Quando faz sentido?",
+            "a": "Quando está a promover algo específico, como uma campanha, um evento ou um serviço novo."
+          },
+          {
+            "q": "Pode crescer para um site completo?",
+            "a": "Sim. O mesmo aspeto pode continuar num site completo quando precisar."
+          }
+        ],
+        "showsWork": false
+      },
+      {
+        "slug": "lojas-online",
+        "title": "Lojas",
+        "accent": "Online.",
+        "lead": "Uma loja fácil de percorrer, fácil de pagar e que é sua para gerir.",
+        "steps": [
+          {
+            "name": "O catálogo",
+            "text": "Organizamos produtos, categorias e fotografias para as pessoas encontrarem tudo depressa.",
+            "get": "Uma loja fácil de percorrer"
+          },
+          {
+            "name": "A página de produto",
+            "text": "Fotografia, preço, opções e botão de compra, tudo ao alcance do polegar.",
+            "get": "Páginas que respondem antes da pergunta"
+          },
+          {
+            "name": "Carrinho e pagamento",
+            "text": "O mínimo de passos entre querer uma coisa e pagá-la.",
+            "get": "Uma compra rápida"
+          },
+          {
+            "name": "Gerir a loja",
+            "text": "As encomendas entram e eu continuo por cá para alterações.",
+            "get": "Uma loja pronta a vender"
+          }
+        ],
+        "faq": [
+          {
+            "q": "O que preciso de ter pronto?",
+            "a": "Os produtos, as fotografias, os preços e a forma como entrega."
+          },
+          {
+            "q": "Como é que os meus clientes pagam?",
+            "a": "Com os métodos de pagamento que escolher. Tratamos disso no início do projeto."
+          },
+          {
+            "q": "Posso começar com pouco?",
+            "a": "Sim. A loja pode abrir com poucos produtos e crescer a partir daí."
+          }
+        ],
+        "showsWork": false
+      }
+    ]
+  },
+  "privacy": {
+    "slug": "privacidade",
+    "back": "Início",
+    "title": "A sua",
+    "accent": "privacidade.",
+    "lead": "O que acontece ao que me conta, em palavras simples.",
+    "updated": "Última atualização: [A confirmar: data de publicação]",
+    "listLabel": "Nesta página",
+    "short": [
+      "Uso o que me envia para lhe responder e preparar o seu projeto.",
+      "Este site não usa cookies.",
+      "Não vendo os seus dados nem os uso para publicidade."
+    ],
+    "labels": {
+      "data": "Dados",
+      "why": "Para quê"
+    },
+    "sections": [
+      {
+        "title": "Quem é responsável",
+        "text": [
+          "Henrique Fialho, web designer e programador, de Alcobaça, Portugal. [A confirmar: NIF e morada]",
+          "Para qualquer questão sobre os seus dados, escreva para connect@henriquefialho.dev."
+        ]
+      },
+      {
+        "title": "Que dados recolho e para quê",
+        "rows": [
+          {
+            "source": "Formulário",
+            "data": "De que precisa, o que faz o seu negócio, o seu nome e o seu email. O nome do negócio, o site ou Instagram e o telemóvel, só se os preencher.",
+            "why": "Para lhe responder e preparar uma proposta."
+          },
+          {
+            "source": "Email e WhatsApp",
+            "data": "O que escreve, e o seu endereço ou o seu número.",
+            "why": "Para lhe responder. No WhatsApp, a Meta também trata as mensagens, nos termos dela."
+          },
+          {
+            "source": "Visitas",
+            "data": "[A confirmar: o que conta a ferramenta de estatísticas escolhida]",
+            "why": "Para saber que páginas são úteis. Os números são totais e não o identificam."
+          },
+          {
+            "source": "Alojamento",
+            "data": "O seu endereço IP e os dados técnicos de cada pedido.",
+            "why": "Para entregar as páginas e manter o site seguro."
+          }
+        ]
+      },
+      {
+        "title": "Porque posso usá-los",
+        "text": [
+          "[A confirmar: o fundamento legal de cada uma das finalidades acima]"
+        ]
+      },
+      {
+        "title": "Quem mais os trata",
+        "text": [
+          "A Netlify aloja este site e recebe o que envia pelo formulário.",
+          "[A confirmar: o fornecedor do endereço de email e a ferramenta de estatísticas]"
+        ]
+      },
+      {
+        "title": "Fora da União Europeia",
+        "text": [
+          "A Netlify é uma empresa dos Estados Unidos. Declara estar certificada no Quadro de Privacidade de Dados UE-EUA.",
+          "[A confirmar: as garantias que se aplicam a cada fornecedor]"
+        ]
+      },
+      {
+        "title": "Durante quanto tempo os guardo",
+        "text": [
+          "[A confirmar: o prazo para os pedidos que não chegam a projeto e para os que chegam]"
+        ]
+      },
+      {
+        "title": "Cookies",
+        "text": [
+          "Este site não guarda cookies no seu dispositivo, e as visitas são contadas sem eles. Por isso não há aviso de cookies."
+        ]
+      },
+      {
+        "title": "Os seus direitos",
+        "text": [
+          "Pode pedir para ver os seus dados, corrigi-los, apagá-los, limitar o seu uso ou receber uma cópia, e pode opor-se ao seu uso, nos termos da lei.",
+          "Escreva para connect@henriquefialho.dev e respondo dentro do prazo legal.",
+          "Pode também apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD), em cnpd.pt."
+        ]
+      },
+      {
+        "title": "Alterações a esta página",
+        "text": [
+          "Quando algo mudar, a nova versão é publicada aqui, com uma nova data."
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "label": "Erro 404",
+    "title": "Nada por",
+    "accent": "aqui.",
+    "text": "O link pode estar errado, ou a página mudou de sítio.",
+    "home": "Ir para o início",
+    "work": "Veja o meu trabalho"
+  }
+}

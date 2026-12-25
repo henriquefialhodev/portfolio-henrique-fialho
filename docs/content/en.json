@@ -1,0 +1,515 @@
+{
+  "header": {
+    "name": "Henrique Fialho:",
+    "typed": [
+      "Web Design",
+      "Web Development",
+      "Landing Pages",
+      "Ecommerce Store"
+    ],
+    "menu": "Menu",
+    "close": "Close",
+    "openMenu": "Open menu"
+  },
+  "menu": {
+    "discover": "Discover",
+    "links": {
+      "about": "About",
+      "services": "What I do",
+      "work": "Portfolio",
+      "how": "How I work",
+      "contact": "Contact"
+    },
+    "contact": "Contact",
+    "social": "Social",
+    "cta": "Start a project"
+  },
+  "hero": {
+    "title": "I turn ideas into / digital *experiences*.",
+    "primary": "Start a project",
+    "secondary": "See my work",
+    "services": [
+      "Web Design",
+      "Web Development",
+      "Landing Pages",
+      "Ecommerce Store"
+    ],
+    "photoAlt": "Henrique Fialho in a black t-shirt, arms crossed, in front of a circle of blue light"
+  },
+  "about": {
+    "label": "Web Design and Development",
+    "title": "About",
+    "accent": "me.",
+    "hello": "Hi, I’m Henrique Fialho.",
+    "text": "I’m based in Alcobaça, Portugal, and work with businesses everywhere. The person you talk to is the person who designs and builds your site, with no one in between.",
+    "link": "View portfolio",
+    "photoAlt": "Henrique Fialho in profile, a silhouette with blue light behind him"
+  },
+  "ribbons": {
+    "front": [
+      "Web Design",
+      "Web Development",
+      "Landing Pages",
+      "Ecommerce Store"
+    ],
+    "back": [
+      "Mobile first",
+      "Accessible",
+      "Technical SEO",
+      "Custom code",
+      "Designed from scratch"
+    ]
+  },
+  "services": {
+    "title": "What I",
+    "accent": "do.",
+    "items": [
+      {
+        "slug": "web-design",
+        "name": "Web Design",
+        "text": "How your site looks, designed from scratch for your business.",
+        "tags": [
+          "Page structure",
+          "Type and colour",
+          "Phone and desktop"
+        ]
+      },
+      {
+        "slug": "web-development",
+        "name": "Web Development",
+        "text": "The design becomes a real site: fast, accessible and ready for Google.",
+        "tags": [
+          "Custom code",
+          "Accessibility",
+          "Technical SEO",
+          "Maintenance"
+        ]
+      },
+      {
+        "slug": "landing-pages",
+        "name": "Landing Pages",
+        "text": "One page with one goal: getting visitors to contact you.",
+        "tags": [
+          "Clear message",
+          "Direct contact",
+          "Campaigns"
+        ]
+      },
+      {
+        "slug": "ecommerce-store",
+        "name": "Ecommerce Store",
+        "text": "Your products on sale around the clock, easy to buy on a phone.",
+        "tags": [
+          "Catalogue",
+          "Cart and checkout",
+          "Orders"
+        ]
+      }
+    ]
+  },
+  "work": {
+    "title": "My",
+    "accent": "work.",
+    "open": "Open live preview",
+    "preview": {
+      "computer": "Computer",
+      "phone": "Phone",
+      "close": "Close"
+    },
+    "items": [
+      {
+        "id": "pucara",
+        "name": "Púcara e Brasa",
+        "kind": "Concept project",
+        "text": "A restaurant I invented in Alcobaça, to show how I would present a real one. The dishes come first and, on the phone, the booking button stays in sight.",
+        "tags": [
+          "Web Design",
+          "Restaurant",
+          "Phone and desktop"
+        ],
+        "alt": "Púcara e Brasa on a computer and on a phone"
+      }
+    ]
+  },
+  "how": {
+    "title": "How I",
+    "accent": "work.",
+    "count": "Step # of 4",
+    "get": "You get: #",
+    "steps": [
+      {
+        "name": "Listen",
+        "text": "It starts with a conversation. You tell me about the business, your customers and what the site has to do.",
+        "get": "a clear brief"
+      },
+      {
+        "name": "Design",
+        "text": "I draw every page, for the phone first. You see the whole site and ask for changes before any code is written.",
+        "get": "the full design"
+      },
+      {
+        "name": "Build",
+        "text": "The design becomes a real site, made for your business. Fast, easy for everyone to use and ready for Google.",
+        "get": "a site for every screen"
+      },
+      {
+        "name": "Launch",
+        "text": "I check everything, help with the domain and hosting, and put the site online. After that, I’m still around.",
+        "get": "your site online"
+      }
+    ]
+  },
+  "start": {
+    "title": "Start your",
+    "accent": "project.",
+    "lead": "Three short questions, no commitment. The more you tell me, the better I can answer.",
+    "count": "Step # of 3",
+    "direct": "Prefer to write directly?",
+    "need": {
+      "title": "What do you need?",
+      "hint": "Choose one or more.",
+      "options": [
+        "A new website",
+        "A redesign of my website",
+        "A landing page",
+        "An online store",
+        "I’m not sure yet"
+      ]
+    },
+    "business": {
+      "title": "Tell me about your business.",
+      "about": "What does it do, and what should the site help with?",
+      "aboutHint": "A bakery in the old town. I want people to order cakes online.",
+      "name": "Business name",
+      "link": "Website or Instagram",
+      "optional": "optional"
+    },
+    "person": {
+      "title": "How can I reach you?",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "reply": "Reply by",
+      "promise": "I only use this to reply to you.",
+      "privacy": "Privacy"
+    },
+    "buttons": {
+      "next": "Next",
+      "back": "Back",
+      "send": "Send",
+      "again": "Send another message"
+    },
+    "messages": {
+      "count": "Step # of 3",
+      "sent": "Sent",
+      "need": "Choose at least one, even if you are not sure.",
+      "about": "Write one or two sentences about the business.",
+      "name": "Write your name.",
+      "email": "Write your email.",
+      "wrong": "Check the email, it looks incomplete.",
+      "phone": "I need your number to reply on WhatsApp.",
+      "byEmail": "I’ll read it and reply by email.",
+      "byWhatsapp": "I’ll read it and reply on WhatsApp."
+    },
+    "thanks": "Thank you, #."
+  },
+  "footer": {
+    "line": "Web design and development from Alcobaça, Portugal, for businesses everywhere.",
+    "pages": "Pages",
+    "talk": "Talk to me",
+    "follow": "Follow",
+    "privacy": "Privacy",
+    "top": "Back to top"
+  },
+  "servicePages": {
+    "back": "What I do",
+    "steps": "Step by step.",
+    "get": "You get: #",
+    "work": "What it looks like.",
+    "workName": "Púcara e Brasa",
+    "workNote": "Concept project, a restaurant in Alcobaça",
+    "faq": "Good to know.",
+    "next": "Next service",
+    "cta": "Start a project",
+    "items": [
+      {
+        "slug": "web-design",
+        "title": "Web",
+        "accent": "Design.",
+        "lead": "Your site, drawn from scratch around your business. You see exactly how it will look before any code is written.",
+        "steps": [
+          {
+            "name": "Getting to know you",
+            "text": "We talk about the business, your customers and what the site has to do.",
+            "get": "A clear brief"
+          },
+          {
+            "name": "Structure",
+            "text": "I decide which pages exist and what goes where, before thinking about looks.",
+            "get": "A plan of every page"
+          },
+          {
+            "name": "Design system",
+            "text": "Colours, type, spacing and buttons are set once, for the whole site.",
+            "get": "Rules that keep every page consistent"
+          },
+          {
+            "name": "The pages",
+            "text": "Every page is designed for the phone first, then for bigger screens.",
+            "get": "The full design, ready to build"
+          }
+        ],
+        "faq": [
+          {
+            "q": "What do I need to have ready?",
+            "a": "What the business does, who it is for and what you want the site to do. I write the texts from what you tell me."
+          },
+          {
+            "q": "Can I ask for changes?",
+            "a": "Yes. You see the design before any code is written, and that is the best moment to change things."
+          },
+          {
+            "q": "Do you make logos?",
+            "a": "No. If you already have one, the site is designed around it."
+          }
+        ],
+        "showsWork": true
+      },
+      {
+        "slug": "web-development",
+        "title": "Web",
+        "accent": "Development.",
+        "lead": "I build the design into a site that opens fast, works for everyone and is ready for Google.",
+        "steps": [
+          {
+            "name": "Foundation",
+            "text": "The design becomes code written for your site, not a ready-made template.",
+            "get": "A clean base, easy to maintain"
+          },
+          {
+            "name": "Every screen",
+            "text": "Each page is built for the phone first and checked on tablet and desktop.",
+            "get": "A site that works everywhere"
+          },
+          {
+            "name": "Checks",
+            "text": "Accessibility, speed and Google, all checked before anyone sees the site.",
+            "get": "No surprises on launch day"
+          },
+          {
+            "name": "Launch",
+            "text": "Domain, hosting and publishing, with my help from start to finish.",
+            "get": "Your site online"
+          }
+        ],
+        "faq": [
+          {
+            "q": "Do I have to sort out the domain and hosting?",
+            "a": "I help you with both, so you do not have to work it out on your own."
+          },
+          {
+            "q": "What happens after the launch?",
+            "a": "The work does not end there. I look after the site and make changes when you need them."
+          },
+          {
+            "q": "Will I show up on Google?",
+            "a": "The site is built so Google can read and understand it. Nobody can promise you a position."
+          }
+        ],
+        "showsWork": false
+      },
+      {
+        "slug": "landing-pages",
+        "title": "Landing",
+        "accent": "Pages.",
+        "lead": "One page, one message, one next step. Made for a campaign, a launch or a single service.",
+        "steps": [
+          {
+            "name": "One goal",
+            "text": "We pick the one thing visitors should do: call, book, buy or write.",
+            "get": "A goal the whole page works for"
+          },
+          {
+            "name": "The message",
+            "text": "I write the page from what you tell me, in the order people need to read it.",
+            "get": "Texts ready to publish"
+          },
+          {
+            "name": "The page",
+            "text": "Designed and built so the next step is always in sight.",
+            "get": "A page that is quick to read on a phone"
+          },
+          {
+            "name": "Going live",
+            "text": "The page goes online, ready for your ads, your posts or a QR code.",
+            "get": "A link ready to share"
+          }
+        ],
+        "faq": [
+          {
+            "q": "How is it different from a website?",
+            "a": "A website presents the whole business. A landing page talks about one thing and asks for one action."
+          },
+          {
+            "q": "When does it make sense?",
+            "a": "When you are promoting something specific, such as a campaign, an event or a new service."
+          },
+          {
+            "q": "Can it grow into a full site later?",
+            "a": "Yes. The same look can carry on into a full site when you need one."
+          }
+        ],
+        "showsWork": false
+      },
+      {
+        "slug": "ecommerce-store",
+        "title": "Ecommerce",
+        "accent": "Store.",
+        "lead": "An online shop that is easy to browse, easy to pay in and yours to run.",
+        "steps": [
+          {
+            "name": "The catalogue",
+            "text": "We organise products, categories and photos so people find things quickly.",
+            "get": "A shop that is easy to browse"
+          },
+          {
+            "name": "The product page",
+            "text": "Photo, price, options and the buy button, all within reach of a thumb.",
+            "get": "Pages that answer before customers ask"
+          },
+          {
+            "name": "Cart and checkout",
+            "text": "As few steps as possible between wanting something and paying for it.",
+            "get": "A short checkout"
+          },
+          {
+            "name": "Running the shop",
+            "text": "Orders come in and I stay on hand for changes.",
+            "get": "A shop that is ready to sell"
+          }
+        ],
+        "faq": [
+          {
+            "q": "What do I need to have ready?",
+            "a": "Your products, their photos and prices, and how you deliver."
+          },
+          {
+            "q": "How do my customers pay?",
+            "a": "With the payment methods you choose. We settle that at the start of the project."
+          },
+          {
+            "q": "Can I start small?",
+            "a": "Yes. The shop can open with a few products and grow from there."
+          }
+        ],
+        "showsWork": false
+      }
+    ]
+  },
+  "privacy": {
+    "slug": "privacy",
+    "back": "Home",
+    "title": "Your",
+    "accent": "privacy.",
+    "lead": "What happens to the things you tell me, in plain words.",
+    "updated": "Last updated: [To confirm: date of publication]",
+    "listLabel": "On this page",
+    "short": [
+      "I use what you send me to reply to you and prepare your project.",
+      "This site sets no cookies.",
+      "I do not sell your data or use it for advertising."
+    ],
+    "labels": {
+      "data": "Data",
+      "why": "Why"
+    },
+    "sections": [
+      {
+        "title": "Who is responsible",
+        "text": [
+          "Henrique Fialho, web designer and developer, based in Alcobaça, Portugal. [To confirm: tax number and address]",
+          "For anything about your data, write to connect@henriquefialho.dev."
+        ]
+      },
+      {
+        "title": "What I collect and why",
+        "rows": [
+          {
+            "source": "Form",
+            "data": "What you need, what your business does, your name and your email. The business name, the website or Instagram and the phone, only if you fill them in.",
+            "why": "To reply to you and prepare a proposal."
+          },
+          {
+            "source": "Email and WhatsApp",
+            "data": "What you write, and your address or your number.",
+            "why": "To reply to you. On WhatsApp, Meta also handles the messages, under its own terms."
+          },
+          {
+            "source": "Visits",
+            "data": "[To confirm: what the chosen statistics tool counts]",
+            "why": "To know which pages are useful. The numbers are totals and do not identify you."
+          },
+          {
+            "source": "Hosting",
+            "data": "Your IP address and the technical details of each request.",
+            "why": "To deliver the pages and keep the site safe."
+          }
+        ]
+      },
+      {
+        "title": "Why I am allowed to use it",
+        "text": [
+          "[To confirm: the legal basis for each of the purposes above]"
+        ]
+      },
+      {
+        "title": "Who else handles it",
+        "text": [
+          "Netlify hosts this site and receives what you send through the form.",
+          "[To confirm: the provider of the email address and the statistics tool]"
+        ]
+      },
+      {
+        "title": "Outside the European Union",
+        "text": [
+          "Netlify is a company in the United States. It states that it is certified under the EU-U.S. Data Privacy Framework.",
+          "[To confirm: the safeguards that apply to each provider]"
+        ]
+      },
+      {
+        "title": "How long I keep it",
+        "text": [
+          "[To confirm: how long requests are kept when they do not become a project, and when they do]"
+        ]
+      },
+      {
+        "title": "Cookies",
+        "text": [
+          "This site does not store cookies on your device, and visits are counted without them. That is why there is no cookie notice."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "text": [
+          "You can ask to see your data, correct it, delete it, limit its use or receive a copy, and you can object to its use, as the law provides.",
+          "Write to connect@henriquefialho.dev and I will reply within the legal deadline.",
+          "You can also complain to the Portuguese data protection authority, CNPD, at cnpd.pt."
+        ]
+      },
+      {
+        "title": "Changes to this page",
+        "text": [
+          "When something changes, the new version is published here with a new date."
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "label": "Error 404",
+    "title": "Nothing",
+    "accent": "here.",
+    "text": "The link may be wrong, or the page has moved.",
+    "home": "Go to the home page",
+    "work": "See my work"
+  }
+}
