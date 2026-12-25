@@ -21,6 +21,20 @@ Business owners see my work and contact me. Most arrive on a phone and stay less
 
 There is no logo in the header. The name `HENRIQUE FIALHO:` in Geist Mono plays that part.
 
+The symbol is the favicon: an H in `#FAFAFA` on the blue ball. It is drawn on a grid of 32 with even measures, so the letter falls on whole pixels at 16px.
+
+| File in `public/` | Where it is seen |
+|---|---|
+| `favicon.svg` | Browser tabs |
+| `favicon.ico` (16, 32, 48) | Browsers without SVG icons |
+| `apple-touch-icon.png` (180) | iPhone home screen. A full square with a smaller symbol, because the system rounds the corners |
+
+```html
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+```
+
 ## Shapes and light
 
 - Everything is dark. Sections are separated by space and light, never by white backgrounds. The open menu is the only light surface.

@@ -1,0 +1,2 @@
+/* Only src/ is scanned, so words in docs/ do not become styles. */
+@import "tailwindcss" source("..");

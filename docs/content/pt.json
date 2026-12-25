@@ -162,12 +162,18 @@
   "start": {
     "title": "Inicie o seu",
     "accent": "projeto.",
-    "lead": "Três perguntas curtas, sem compromisso. Quanto mais me contar, melhor lhe respondo.",
+    "lead": "Três passos curtos, sem compromisso. Quanto mais me contar, melhor lhe respondo.",
     "count": "Passo # de 3",
     "direct": "Prefere escrever diretamente?",
     "need": {
       "title": "De que precisa?",
-      "hint": "Escolha uma ou mais opções.",
+      "pagesTitle": "Quantas páginas quer no site?",
+      "pages": [
+        "Até 5",
+        "6 a 10",
+        "Mais de 10",
+        "Ainda não sei"
+      ],
       "options": [
         "Um site novo",
         "Refazer o meu site",
@@ -202,7 +208,8 @@
     "messages": {
       "count": "Passo # de 3",
       "sent": "Enviado",
-      "need": "Escolha pelo menos uma, mesmo que não tenha a certeza.",
+      "need": "Escolha uma opção, mesmo que não tenha a certeza.",
+      "pages": "Escolha uma, pode ser uma estimativa.",
       "about": "Escreva uma ou duas frases sobre o negócio.",
       "name": "Escreva o seu nome.",
       "email": "Escreva o seu email.",
@@ -436,7 +443,7 @@
         "rows": [
           {
             "source": "Formulário",
-            "data": "De que precisa, o que faz o seu negócio, o seu nome e o seu email. O nome do negócio, o site ou Instagram e o telemóvel, só se os preencher.",
+            "data": "De que precisa, quantas páginas quer, o que faz o seu negócio, o seu nome e o seu email. O nome do negócio, o site ou Instagram e o telemóvel, só se os preencher.",
             "why": "Para lhe responder e preparar uma proposta."
           },
           {
@@ -465,7 +472,7 @@
       {
         "title": "Quem mais os trata",
         "text": [
-          "A Netlify aloja este site e recebe o que envia pelo formulário.",
+          "A Netlify aloja este site e recebe o que envia pelo formulário. Cada mensagem passa por um filtro de spam chamado Akismet.",
           "[A confirmar: o fornecedor do endereço de email e a ferramenta de estatísticas]"
         ]
       },
@@ -479,7 +486,9 @@
       {
         "title": "Durante quanto tempo os guardo",
         "text": [
-          "[A confirmar: o prazo para os pedidos que não chegam a projeto e para os que chegam]"
+          "Se o seu pedido não der em projeto, apago os seus dados, no máximo, 12 meses depois do nosso último contacto.",
+          "Se der, guardo os dados enquanto trabalhamos juntos e apago-os, no máximo, 12 meses depois do nosso último contacto. As faturas e os documentos que as justificam ficam guardados 10 anos, como a lei fiscal portuguesa obriga.",
+          "Pode pedir-me para apagar os seus dados mais cedo. Faço-o, exceto no que a lei me obriga a guardar."
         ]
       },
       {
