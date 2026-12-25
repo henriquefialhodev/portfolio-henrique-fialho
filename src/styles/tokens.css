@@ -16,6 +16,16 @@
   --menu-spacing: -0.03em;
   --email-size: 1.125rem;
   --social-size: 1rem;
+  /* cqw and cqh are the width and the height of the room the photo has. */
+  --photo-ratio: 0.8;
+  --photo-height: min(125cqw, 175cqh);
+  --photo-top: 0px;
+  --photo-shift: 0;
+  /* The sides fade only when the photo is narrower than the screen. */
+  --photo-side: min(
+    26%,
+    (100cqw - var(--photo-height) * var(--photo-ratio)) * 4
+  );
   --gradient-round: linear-gradient(
     180deg,
     var(--color-blue-deep) 0%,
@@ -38,6 +48,9 @@
     --menu-spacing: -0.035em;
     --email-size: 1.625rem;
     --social-size: 1.1875rem;
+    --photo-ratio: 0.917;
+    --photo-height: min(109cqw, 200cqh);
+    --photo-top: calc(var(--photo-height) * -0.076);
   }
 
   @variant desktop {
@@ -49,6 +62,11 @@
     --menu-spacing: -0.02em;
     --email-size: 1.25rem;
     --social-size: 1rem;
+    --photo-ratio: 1.7778;
+    --photo-height: min(80cqw, 104.5cqh);
+    --photo-top: calc(100cqh - var(--photo-height) * 0.975);
+    --photo-shift: 0.171;
+    --photo-side: 26%;
   }
 }
 
