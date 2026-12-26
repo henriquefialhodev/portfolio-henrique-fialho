@@ -1,0 +1,145 @@
+/* Only seen while it flies. */
+.draw-fly {
+  opacity: 0;
+}
+
+/* Only on screens, so a printed page has the finished drawings. */
+@media screen {
+  /* Plays when the service comes on the screen or, where one picture follows the visitor, when it is the active one. */
+  :is([data-on-stage="yes"], [data-on-stage="done"]):not([data-active="no"]),
+  [data-active="yes"] {
+    /* From the corner of the square, so the other corner stays under the cursor. */
+    .draw-grow {
+      transform-origin: 122px 36px;
+      animation: draw-grow 0.9s 0.15s var(--ease-out) both;
+    }
+
+    .draw-drag {
+      animation: draw-drag 0.9s 0.15s var(--ease-out) both;
+    }
+
+    .draw-appear {
+      animation: draw-appear 0.5s var(--delay) var(--ease-out) both;
+    }
+
+    .draw-write {
+      animation: draw-write 0.22s calc(0.12s + var(--line) * 0.13s) linear both;
+    }
+
+    .draw-window {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: draw-window 0.6s 0.35s var(--ease-out) both;
+    }
+
+    .draw-path {
+      stroke-dasharray: 1;
+      animation: draw-path 1s 0.2s var(--ease-in-out) both;
+    }
+
+    .draw-scroll {
+      animation: draw-scroll 0.95s 0.2s var(--ease-in-out) both;
+    }
+
+    .draw-press {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: draw-press 0.3s var(--delay) both;
+    }
+
+    .draw-fly {
+      animation: draw-fly 0.75s 0.5s cubic-bezier(0.5, 0, 0.5, 1) both;
+    }
+
+    .draw-count {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: draw-count 0.4s 1.2s both;
+    }
+  }
+}
+
+@keyframes draw-grow {
+  from {
+    transform: scale(0.42);
+  }
+}
+
+@keyframes draw-drag {
+  from {
+    transform: translate(-81px, -81px);
+  }
+}
+
+@keyframes draw-appear {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+@keyframes draw-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 -4px 0 0);
+  }
+}
+
+@keyframes draw-window {
+  from {
+    transform: translateY(18px) scale(0.96);
+    opacity: 0;
+  }
+}
+
+@keyframes draw-path {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes draw-scroll {
+  from {
+    transform: translateY(112px);
+  }
+}
+
+@keyframes draw-press {
+  50% {
+    transform: scale(0.92);
+  }
+}
+
+/* It starts with the size of the product, so there is no second jug before it leaves. */
+@keyframes draw-fly {
+  0% {
+    transform: translate(174px, 90px) scale(1.18);
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(322px, 98px) scale(0.21);
+    opacity: 0;
+  }
+}
+
+@keyframes draw-count {
+  from {
+    transform: scale(0);
+  }
+
+  60% {
+    transform: scale(1.25);
+  }
+}
