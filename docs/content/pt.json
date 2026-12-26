@@ -110,6 +110,22 @@
       }
     ]
   },
+  "drawings": {
+    "webDevelopment": {
+      "title": "Ideias em",
+      "accent": "sites",
+      "contact": "Contacto"
+    },
+    "landingPages": {
+      "visit": "Visita",
+      "contact": "Contacto",
+      "book": "Marcar"
+    },
+    "ecommerceStore": {
+      "product": "Púcara azul",
+      "add": "Adicionar"
+    }
+  },
   "work": {
     "title": "O meu",
     "accent": "trabalho.",

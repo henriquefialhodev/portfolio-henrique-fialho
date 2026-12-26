@@ -110,6 +110,22 @@
       }
     ]
   },
+  "drawings": {
+    "webDevelopment": {
+      "title": "Ideas into",
+      "accent": "sites",
+      "contact": "Contact"
+    },
+    "landingPages": {
+      "visit": "Visit",
+      "contact": "Contact",
+      "book": "Book"
+    },
+    "ecommerceStore": {
+      "product": "Blue jug",
+      "add": "Add to cart"
+    }
+  },
   "work": {
     "title": "My",
     "accent": "work.",

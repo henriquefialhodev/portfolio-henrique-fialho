@@ -13,9 +13,20 @@
     translate: 0 calc(var(--way, 1) * 44px);
     opacity: 0;
   }
+
+  [data-on-stage="no"] [data-move="card"] {
+    clip-path: inset(22% 7% round 2.5rem);
+    opacity: 0;
+  }
+
+  [data-on-stage="no"] [data-move="tags"] > * {
+    scale: 0.6;
+    opacity: 0;
+  }
 }
 
-[data-on-stage="no"] [data-move] {
+[data-on-stage="no"] [data-move],
+[data-on-stage="no"] [data-move="tags"] > * {
   transition: none;
 }
 
@@ -25,6 +36,17 @@
     opacity 0.7s ease-out,
     clip-path 1s var(--ease-out);
   transition-delay: calc(var(--n, 0) * 85ms);
+}
+
+[data-on-stage="yes"] [data-move="tags"] > * {
+  transition:
+    scale 0.6s var(--ease-pop),
+    opacity 0.35s;
+  transition-delay: calc(var(--n, 0) * 85ms + var(--i, 0) * 70ms);
+}
+
+[data-on-stage="yes"] [data-move="card"] {
+  clip-path: inset(0 round var(--radius-drawing));
 }
 
 [data-on-stage="yes"] [data-move="word"] {

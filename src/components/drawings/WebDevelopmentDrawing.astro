@@ -1,0 +1,128 @@
+---
+import { getContent, type Locale } from "../../i18n/content";
+import Ball from "./Ball.astro";
+import Drawing from "./Drawing.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { title, accent, contact } = getContent(locale).drawings.webDevelopment;
+
+const code = [
+  { x: 40, parts: [{ text: "<section>", colour: "fill-muted" }] },
+  { x: 54, parts: [{ text: "<h1>", colour: "fill-blue-light" }] },
+  { x: 68, parts: [{ text: title, colour: "fill-white" }] },
+  {
+    x: 68,
+    parts: [
+      { text: "<em>", colour: "fill-blue-light" },
+      { text: accent, colour: "fill-white" },
+      { text: "</em>", colour: "fill-blue-light" },
+    ],
+  },
+  { x: 54, parts: [{ text: "</h1>", colour: "fill-blue-light" }] },
+  {
+    x: 54,
+    parts: [
+      { text: "<a>", colour: "fill-blue-light" },
+      { text: contact, colour: "fill-white" },
+      { text: "</a>", colour: "fill-blue-light" },
+    ],
+  },
+  { x: 40, parts: [{ text: "</section>", colour: "fill-muted" }] },
+];
+---
+
+<Drawing>
+  <defs>
+    <radialGradient id="web-development-light">
+      <stop
+        offset="0.1"
+        stop-color="var(--color-blue)"
+        stop-opacity="0.6"
+      ></stop>
+      <stop offset="1" stop-color="var(--color-blue)" stop-opacity="0"></stop>
+    </radialGradient>
+    <clipPath id="web-development-page">
+      <path d="M214.5 72.5h161v109a12 12 0 0 1-12 12h-137a12 12 0 0 1-12-12z"></path>
+    </clipPath>
+  </defs>
+  <circle cx="330" cy="150" r="190" fill="url(#web-development-light)"></circle>
+
+  <rect
+    x="22"
+    y="28"
+    width="216"
+    height="200"
+    rx="12"
+    class="fill-black stroke-line"
+  ></rect>
+  <path
+    d="M40 46h10M56 46h10M72 46h10"
+    stroke-width="3"
+    stroke-linecap="round"
+    class="stroke-line-strong"
+  ></path>
+  {code.map(({ x, parts }, index) => (
+    <text x={x} y={74 + index * 20} font-size="12.5" class="font-mono">
+      {parts.map(({ text, colour }) => (
+        <tspan class={colour}>{text}</tspan>
+      ))}
+    </text>
+  ))}
+
+  <rect
+    x="214"
+    y="52"
+    width="162"
+    height="142"
+    rx="12"
+    class="fill-black stroke-line-strong"
+  ></rect>
+  <path d="M214 72h162" class="stroke-line"></path>
+  <path
+    d="M226 62h7M238 62h7M250 62h7"
+    stroke-width="3"
+    stroke-linecap="round"
+    class="stroke-line-strong"
+  ></path>
+  <g clip-path="url(#web-development-page)">
+    <Ball name="web-development" x={342} y={142} radius={40} />
+    <text
+      x="228"
+      y="112"
+      font-size="21"
+      letter-spacing="-0.7"
+      class="fill-white font-heading font-semibold"
+    >
+      {title}
+    </text>
+    <text
+      x="228"
+      y="135"
+      font-size="25"
+      class="fill-blue-light font-accent italic"
+    >
+      {accent}
+    </text>
+    <rect
+      x="228"
+      y="154"
+      width="74"
+      height="24"
+      rx="12"
+      class="fill-blue"
+    ></rect>
+    <text
+      x="265"
+      y="170"
+      text-anchor="middle"
+      font-size="11"
+      class="fill-white font-sans font-bold"
+    >
+      {contact}
+    </text>
+  </g>
+</Drawing>

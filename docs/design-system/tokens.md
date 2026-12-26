@@ -50,6 +50,7 @@ The fonts are served by the site itself, in WOFF2, with only the weights in the 
 | Lead | 18 | 20 to 21 | 20 to 22 | 0 | 1.55 |
 | Body | 17 | 18 to 20 | 18 to 20 | 0 | 1.55 |
 | Label | 13 to 14 | 15 | 15 | 0 to 0.06em | 1.4 |
+| Tag | 14 | 14 | 14 | 0 | 1.43 |
 
 Sizes are in px at the design widths. Use `rem` and `clamp()` between them. Nothing is smaller than 13px.
 
@@ -59,7 +60,7 @@ Sizes are in px at the design widths. Use `rem` and `clamp()` between them. Noth
 |---|---|---|---|
 | Design width | 390 | 820 | 1440 |
 | Side margin | 20 | 40 | 64 |
-| Top of a section | 80 to 88 | 96 | 120 to 128 |
+| Top of a section | 80 to 88 | 96 | 120 to 144 |
 
 - Phone up to 699px, tablet from 700px, desktop from 1100px.
 - The content stops growing at 1312px and stays centred. Backgrounds and ribbons fill the whole width.
@@ -80,6 +81,7 @@ Sizes are in px at the design widths. Use `rem` and `clamp()` between them. Noth
 |---|---|
 | Ease out | `cubic-bezier(.16, .8, .2, 1)` |
 | Ease in out | `cubic-bezier(.4, 0, .2, 1)` |
+| Ease pop | `cubic-bezier(.3, 1.5, .5, 1)`, for small elements that go a little past their size |
 | Page change | `cubic-bezier(.6, 0, .2, 1)` in 0.62s, then `cubic-bezier(.7, 0, .2, 1)` out 0.7s |
 | Entrance | 1s, each element 85ms after the previous one |
 | Hover | 0.25 to 0.45s |

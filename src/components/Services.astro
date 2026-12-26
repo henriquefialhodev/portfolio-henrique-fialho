@@ -1,0 +1,272 @@
+---
+import ArrowIcon from "../assets/icons/arrow.svg";
+import { getContent, type Locale } from "../i18n/content";
+import { PAGE_PATHS } from "../i18n/pages";
+import EcommerceStoreDrawing from "./drawings/EcommerceStoreDrawing.astro";
+import LandingPagesDrawing from "./drawings/LandingPagesDrawing.astro";
+import WebDesignDrawing from "./drawings/WebDesignDrawing.astro";
+import WebDevelopmentDrawing from "./drawings/WebDevelopmentDrawing.astro";
+import Glow from "./Glow.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+// In the order of the services in the texts.
+const drawings = [
+  WebDesignDrawing,
+  WebDevelopmentDrawing,
+  LandingPagesDrawing,
+  EcommerceStoreDrawing,
+];
+
+const { locale } = Astro.props;
+const { services } = getContent(locale);
+
+const items = services.items.map((item, index) => ({
+  ...item,
+  number: `/${String(index + 1).padStart(2, "0")}`,
+  path: `${PAGE_PATHS.home[locale]}${item.slug}/`,
+  Drawing: drawings[index],
+}));
+---
+
+<section
+  id="services"
+  class="relative isolate overflow-clip pt-22 tablet:pt-24 desktop:pt-36 desktop:pb-25"
+  aria-labelledby="services-title"
+>
+  <Glow
+    strength={0.22}
+    class="top-[24%] -right-77.5 -z-1 h-210 w-170 -translate-y-1/2 tablet:top-[29%] tablet:-right-130 tablet:h-220 tablet:w-280 desktop:top-[42%] desktop:-right-162.5 desktop:h-240 desktop:w-380"
+  />
+  <Glow
+    strength={0.24}
+    class="top-[53%] -left-80 -z-1 h-230 w-170 -translate-y-1/2 tablet:top-[64%] tablet:-left-130 tablet:w-280 desktop:top-[69%] desktop:-left-185 desktop:h-220 desktop:w-390"
+  />
+  <Glow
+    strength={0.22}
+    class="top-[84%] -right-80 -z-1 h-210 w-170 -translate-y-1/2 tablet:hidden"
+  />
+
+  <div class="mx-auto max-w-page px-side">
+    <h2
+      id="services-title"
+      class="font-heading text-section-long font-bold"
+      data-scene
+    >
+      <span data-move="word">{services.title}</span>{" "}
+      <em
+        style="--n: 1"
+        class="font-accent text-[1.08em] leading-[0] font-normal tracking-[-0.01em] text-blue-light"
+        data-move="word"
+      >
+        {services.accent}
+      </em>
+    </h2>
+
+    <ul class="services mt-6 tablet:mt-8 desktop:mt-16">
+      {items.map(({ Drawing, ...item }) => (
+        <li class="service group" data-scene>
+          <span
+            class="number flex items-center gap-4 font-mono text-label text-blue-light"
+            aria-hidden="true"
+          >
+            {item.number}
+            <span class="hidden h-px flex-1 bg-line desktop:block" />
+          </span>
+          <h3 class="name font-heading text-service font-semibold">
+            <a href={item.path} class="link">
+              <span data-move="word" style="--n: 1">
+                {item.name}
+              </span>
+            </a>
+          </h3>
+          <span
+            class="arrow flex size-12 items-center justify-center rounded-pill bg-(image:--gradient-round) tablet:size-14 desktop:size-15"
+            style="--n: 3"
+            data-move="up"
+            aria-hidden="true"
+          >
+            <ArrowIcon class="size-5 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 tablet:size-5.5 desktop:size-6" />
+          </span>
+          <div class="picture" data-move="card">
+            <Drawing locale={locale} />
+          </div>
+          <div class="details">
+            <p
+              class="text-body text-soft tablet:text-lead"
+              style="--n: 2"
+              data-move="up"
+            >
+              {item.text}
+            </p>
+            <ul
+              class="mt-4.5 flex flex-wrap gap-2 tablet:mt-5.5"
+              style="--n: 4"
+              data-move="tags"
+            >
+              {item.tags.map((tag, index) => (
+                <li
+                  class="rounded-pill border border-line-strong px-3 py-1.5 text-tag font-semibold text-soft tablet:px-3.5"
+                  style={`--i: ${index}`}
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .service {
+    position: relative;
+    display: grid;
+    grid-template:
+      "picture picture"
+      "number arrow"
+      "name arrow"
+      "details details"
+      / minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    padding-block: 2rem 2.5rem;
+  }
+
+  .service + .service {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .number {
+    grid-area: number;
+    margin-top: 1.5rem;
+  }
+
+  .name {
+    grid-area: name;
+    margin-top: 0.5rem;
+  }
+
+  .arrow {
+    grid-area: arrow;
+    margin-top: 2.75rem;
+  }
+
+  .picture {
+    grid-area: picture;
+  }
+
+  .details {
+    grid-area: details;
+    margin-top: 1rem;
+  }
+
+  /* The whole row is the link, so it goes over the drawing too. */
+  .link::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+  }
+
+  @media (width >= 43.75rem) {
+    .service {
+      grid-template:
+        "number number arrow"
+        "name name arrow"
+        "picture details details"
+        / clamp(15rem, 36.6vw, 18.75rem) minmax(0, 1fr) auto;
+      column-gap: 2.5rem;
+      padding-block: 2.5rem 2.75rem;
+    }
+
+    .number {
+      margin-top: 0;
+    }
+
+    .name {
+      margin-top: 0.625rem;
+    }
+
+    .arrow {
+      align-self: end;
+      margin-top: 0;
+    }
+
+    .picture,
+    .details {
+      margin-top: 1.75rem;
+    }
+  }
+
+  @media (width >= 68.75rem) {
+    /* The arrows stay a little inside the page, only when there is room. */
+    .services {
+      margin-right: clamp(0rem, (100vw - 68.75rem) / 4, 5.25rem);
+    }
+
+    .service {
+      --picture: clamp(16.5rem, 24.4vw, 22rem);
+      --gap: clamp(3rem, 4.4vw, 4rem);
+
+      grid-template:
+        "number . name arrow" 2.75rem
+        "picture . name arrow"
+        "picture . details details" 1fr
+        / var(--picture) var(--gap) minmax(0, 1fr) auto;
+      column-gap: 0;
+      padding-block: 2.5rem 3.5rem;
+    }
+
+    /* The line is under the text only, so the pictures have more room. */
+    .service + .service {
+      border-top: 0;
+    }
+
+    .service + .service::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto calc(var(--picture) + var(--gap));
+      height: 1px;
+      background: var(--color-line);
+    }
+
+    .number {
+      align-self: start;
+      margin-top: 0.5rem;
+    }
+
+    .name {
+      margin-top: 0;
+    }
+
+    .arrow {
+      align-self: start;
+      margin: 0.375rem 0 0 1.5rem;
+    }
+
+    .picture {
+      align-self: start;
+      margin-top: 0;
+      margin-bottom: -3.875rem;
+    }
+
+    .details {
+      margin-top: 1.25rem;
+    }
+
+    .link:focus-visible {
+      outline: none;
+    }
+
+    .link:focus-visible::after {
+      inset: 1.125rem -1.25rem 1.125rem
+        calc(var(--picture) + var(--gap) - 1.5rem);
+      outline: 2px solid var(--focus);
+      border-radius: 1.25rem;
+    }
+  }
+</style>
