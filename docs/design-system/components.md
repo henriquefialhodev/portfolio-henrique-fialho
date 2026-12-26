@@ -89,8 +89,11 @@ It is in `src/components/Glow.astro`.
 - The whole row is one link to the page of the service. The name is the text of the link, so the number, the arrow and the drawing are hidden from screen readers.
 - From 700px up the longest name fits in one line beside the arrow, in both languages. On a phone it can take two.
 - The words inside the drawings are in the language of the page, in `drawings` of the content files.
+- Desktop: one picture is visible at a time. It travels to the service under the pointer, with the focus or closest to the middle of the screen, tilts a little on the way and leans to the side of the pointer. Its two lines turn blue, and with the pointer on a service the others go grey.
+- Phone and tablet: each drawing plays when its service comes on the screen.
+- Every service keeps its own drawing in the HTML. On desktop the four move together and only one is visible, so nothing is repeated. Without JavaScript or with reduced motion, the four stay in their places, finished.
 
-The section is in `src/components/Services.astro` and the drawings are SVG components in `src/components/drawings/`. `Drawing.astro` is the frame and `Ball.astro` the blue ball with its light, both shared by the four.
+The section is in `src/components/Services.astro` and the drawings are SVG components in `src/components/drawings/`. `Drawing.astro` is the frame and `Ball.astro` the blue ball with its light, both shared by the four. The movement of the picture is in `src/scripts/services.ts` and the animations inside the drawings in `src/styles/drawings.css`.
 
 ## Project card and live preview (`my-work`, `live-preview`)
 

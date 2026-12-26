@@ -7,7 +7,8 @@
 | `black` | `#0A0A0A` | Page background |
 | `surface` | `#141619` | Cards, questions block |
 | `line` | `#262A31` | Dividers, progress track |
-| `line-strong` | `#5B6470` | Borders of tags and fields, inactive titles |
+| `line-strong` | `#5B6470` | Borders of tags and fields |
+| `dim` | `#6B7582` | Inactive titles, 3:1 or more over the blue light |
 | `muted` | `#949DAA` | Secondary text on dark |
 | `soft` | `#E2E5E9` | Body text on dark |
 | `white` | `#FAFAFA` | Titles, main text on dark, open menu background |
