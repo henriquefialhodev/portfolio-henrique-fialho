@@ -82,11 +82,15 @@ The ribbons are in `src/components/Ribbons.astro` and the push in `src/scripts/r
 
 It is in `src/components/Glow.astro`.
 
-## Service list (`what-i-do`, `scripts/services.js`)
+## Service list (`what-i-do`)
 
-- Desktop: one picture travels to the service under the pointer, with the focus or closest to the middle of the screen. The others go grey.
-- Phone and tablet: each service has its own drawing. It plays when it comes on the screen.
-- The whole row is one link to the page of the service.
+- Four services, each with a number, the name, one sentence, tags and its own drawing.
+- Phone: the drawing is above the text. Tablet and desktop: it is on the left, and on desktop the divider is only under the text.
+- The whole row is one link to the page of the service. The name is the text of the link, so the number, the arrow and the drawing are hidden from screen readers.
+- From 700px up the longest name fits in one line beside the arrow, in both languages. On a phone it can take two.
+- The words inside the drawings are in the language of the page, in `drawings` of the content files.
+
+The section is in `src/components/Services.astro` and the drawings are SVG components in `src/components/drawings/`. `Drawing.astro` is the frame and `Ball.astro` the blue ball with its light, both shared by the four.
 
 ## Project card and live preview (`my-work`, `live-preview`)
 
@@ -140,6 +144,7 @@ It is in `src/components/Glow.astro`.
 
 - The content of every section comes in each time the section is reached, going down or up.
 - `data-scene` marks the group, `data-move` the movement and `--n` the place in the order. A watched group must have a height of its own, or it disappears while it is still on the screen.
+- The movements are `word`, a text that rises from behind a line, `up`, a block that slides in, `card`, a picture that opens from a smaller frame, and `tags`, a list where each item pops in the order of `--i`.
 - Without JavaScript everything is visible.
 - In the site it is `src/scripts/reveal.ts`, with its styles in `src/styles/reveal.css`.
 
