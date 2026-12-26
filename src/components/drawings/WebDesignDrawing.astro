@@ -19,8 +19,8 @@ const colours = ["fill-white", "fill-muted", "fill-blue-light", "fill-blue"];
     class="stroke-blue-light/35"
   ></path>
 
-  <Ball name="web-design" x={192} y={106} radius={70} />
-  <g stroke-width="1.6">
+  <g stroke-width="1.6" class="draw-grow">
+    <Ball name="web-design" x={192} y={106} radius={70} />
     <rect x="122" y="36" width="140" height="140" class="stroke-white"></rect>
     {corners.map(({ x, y }) => (
       <rect
@@ -33,7 +33,13 @@ const colours = ["fill-white", "fill-muted", "fill-blue-light", "fill-blue"];
     ))}
   </g>
 
-  <text x="190" y="135" text-anchor="middle" class="fill-white">
+  <text
+    x="190"
+    y="135"
+    text-anchor="middle"
+    class="draw-appear fill-white"
+    style="--delay: 0.55s"
+  >
     <tspan
       font-size="92"
       letter-spacing="-4"
@@ -46,23 +52,31 @@ const colours = ["fill-white", "fill-muted", "fill-blue-light", "fill-blue"];
     </tspan>
   </text>
 
-  {colours.map((colour, index) => (
+  <g class="draw-appear" style="--delay: 0.75s">
+    {colours.map((colour, index) => (
+      <circle
+        cx="330"
+        cy={58 + index * 34}
+        r="11"
+        class:list={["stroke-muted/50", colour]}
+      />
+    ))}
     <circle
       cx="330"
-      cy={58 + index * 34}
-      r="11"
-      class:list={["stroke-muted/50", colour]}
-    />
-  ))}
-  <circle
-    cx="330"
-    cy="160"
-    r="16"
-    stroke-width="1.6"
-    class="stroke-white"
-  ></circle>
+      cy="160"
+      r="16"
+      stroke-width="1.6"
+      class="stroke-white"
+    ></circle>
+  </g>
 
-  <text x="24" y="201" font-size="12" class="fill-muted font-mono">
+  <text
+    x="24"
+    y="201"
+    font-size="12"
+    class="draw-appear fill-muted font-mono"
+    style="--delay: 0.75s"
+  >
     Host Grotesk
   </text>
 
@@ -70,6 +84,6 @@ const colours = ["fill-white", "fill-muted", "fill-blue-light", "fill-blue"];
     d="M264 178l6 21 5-8 9-3z"
     stroke-width="1.2"
     stroke-linejoin="round"
-    class="fill-white stroke-black"
+    class="draw-drag fill-white stroke-black"
   ></path>
 </Drawing>
