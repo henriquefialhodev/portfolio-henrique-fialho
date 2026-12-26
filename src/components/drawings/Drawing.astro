@@ -1,0 +1,19 @@
+<div
+  class="drawing relative aspect-video overflow-clip rounded-drawing bg-surface select-none"
+  aria-hidden="true"
+>
+  <svg viewBox="0 0 400 225" fill="none" class="block size-full">
+    <slot />
+  </svg>
+</div>
+
+<style>
+  /* The outline goes over the shapes that touch the edge. */
+  .drawing::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: inherit;
+  }
+</style>
