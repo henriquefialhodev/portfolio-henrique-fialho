@@ -6,6 +6,10 @@
   --header-height: calc(2 * var(--header-padding) + var(--menu-icon-size));
   --hero-size: clamp(1.75rem, calc((100vw - 2.5rem) / 8.3), 4.5rem);
   --section-size: clamp(3.25rem, 15.4vw, 3.75rem);
+  /* For the titles with more words. */
+  --section-long-size: clamp(2.5rem, calc((100vw - 2.5rem) / 6.6), 3.25rem);
+  /* Fits the longest name beside the arrow: one word on phone, the whole name on the others. */
+  --service-size: clamp(1.75rem, calc((100vw - 6.25rem) / 7.6), 2.375rem);
   --hello-size: 1.625rem;
   --ribbon-size: 2.25rem;
   --ribbon-small-size: 1.25rem;
@@ -53,6 +57,8 @@
     --menu-icon-size: 3.25rem;
     --hero-size: clamp(4.5rem, calc((100vw - 5rem) / 8.6), 5.375rem);
     --section-size: 7rem;
+    --section-long-size: clamp(5.25rem, 11.75vw, 6rem);
+    --service-size: clamp(3.125rem, 7.4vw, 3.75rem);
     --hello-size: 2.125rem;
     --ribbon-size: 2.875rem;
     --ribbon-small-size: 1.5625rem;
@@ -89,6 +95,8 @@
     --photo-top: calc(100cqh - var(--photo-height) * 0.975);
     --photo-shift: 0.171;
     --photo-side: 26%;
+    --section-long-size: 7rem;
+    --service-size: clamp(3.5rem, 5vw, 4.5rem);
     --hello-size: 2.375rem;
     --ribbon-size: 3.25rem;
     --ribbon-small-size: 1.75rem;
@@ -128,6 +136,7 @@
   --ease-*: initial;
   --ease-out: cubic-bezier(0.16, 0.8, 0.2, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-pop: cubic-bezier(0.3, 1.5, 0.5, 1);
 
   --animate-*: initial;
   --animate-rise: rise 1s var(--ease-out) both;
@@ -160,6 +169,14 @@
   --text-section: var(--section-size);
   --text-section--line-height: 0.88;
   --text-section--letter-spacing: -0.035em;
+  --text-section-long: var(--section-long-size);
+  --text-section-long--line-height: 0.88;
+  --text-section-long--letter-spacing: -0.035em;
+  --text-service: var(--service-size);
+  --text-service--line-height: 1;
+  --text-service--letter-spacing: -0.035em;
+  --text-tag: 0.875rem;
+  --text-tag--line-height: 1.43;
   --text-hello: var(--hello-size);
   --text-hello--line-height: 1.15;
   --text-hello--letter-spacing: -0.03em;
